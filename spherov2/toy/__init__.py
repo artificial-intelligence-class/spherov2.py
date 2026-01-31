@@ -119,8 +119,8 @@ class Toy:
         m = getattr(cls, method.__name__, None)
         if m is method:
             return with_target == cls._require_target
-        if hasattr(m, '_partialmethod'):
-            f = m._partialmethod
+        if hasattr(m, '_partialmethod') or hasattr(m,'__partialmethod__'):
+            f = m._partialmethod if hasattr(m, '_partialmethod') else getattr(m,'__partialmethod__')
             return f.func is method and (
                     ('proc' in f.keywords and not with_target) or with_target == cls._require_target)
         return False
