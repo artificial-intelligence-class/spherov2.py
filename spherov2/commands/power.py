@@ -2,7 +2,7 @@ import struct
 from enum import IntEnum, IntFlag
 
 from spherov2.commands import Commands
-from spherov2.helper import to_int
+from spherov2.helper import to_int, to_float_bytes
 from spherov2.listeners.power import BatteryVoltageStateThresholds
 
 
@@ -65,8 +65,8 @@ class Power(Commands):
     _did = 19
 
     @staticmethod
-    def enter_deep_sleep(toy, s, proc=None):
-        toy._execute(Power._encode(toy, 0, proc, [s]))
+    def enter_deep_sleep(toy, seconds_until_deep_sleep: int = 0, proc=None):
+        toy._execute(Power._encode(toy, 0, proc, [seconds_until_deep_sleep]))
 
     @staticmethod
     def sleep(toy, proc=None):
@@ -112,27 +112,27 @@ class Power(Commands):
     battery_voltage_state_change_notify = (19, 28, 0xff), lambda listener, p: listener(BatteryVoltageStates(p.data[0]))
 
     @staticmethod
-    def get_charger_state(toy, proc=None):  # Untested
-        return toy._execute(Power._encode(toy, 31, proc)).data[0]
+    def get_charger_state(toy, proc=None):
+        return ChargerStates(toy._execute(Power._encode(toy, 31, proc)).data[0])
 
     @staticmethod
     def enable_charger_state_changed_notify(toy, enable: bool, proc=None):
         toy._execute(Power._encode(toy, 32, proc, [int(enable)]))
 
-    charger_state_changed_notify = (19, 33, 0xff), lambda listener, p: listener(
-        BatteryVoltageStates(p.data[0]))  # Untested / Unknown param name
+    charger_state_changed_notify = (19, 33, 0xff), lambda listener, p: listener(ChargerStates(p.data[0]))
 
     @staticmethod
-    def get_battery_adc_reading(toy, proc=None):  # Untested
-        return toy._execute(Power._encode(toy, 34, proc)).data[0]
+    def get_battery_adc_reading(toy, proc=None):
+        return to_int(toy._execute(Power._encode(toy, 34, proc)).data)
 
     @staticmethod
-    def set_battery_calibration_slope_and_intercept(toy, f, f2, proc=None):  # untested / Unknown param names
-        toy._execute(Power._encode(toy, 35, proc, [f, f2]))
+    def set_battery_calibration_slope_and_intercept(toy, slope: float, intercept: float, proc=None):
+        toy._execute(Power._encode(toy, 35, proc, to_float_bytes(slope, intercept)))
 
     @staticmethod
-    def get_battery_calibration_slope_intercept(toy, proc=None):  # Untested
-        return toy._execute(Power._encode(toy, 36, proc)).data[0]
+    def get_battery_calibration_slope_intercept(toy, proc=None):
+        """Returns ``(slope, intercept)``."""
+        return struct.unpack('>2f', toy._execute(Power._encode(toy, 36, proc)).data)
 
     @staticmethod
     def get_battery_voltage_in_volts(toy, reading_type: BatteryVoltageReadingTypes, proc=None):

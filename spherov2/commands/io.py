@@ -2,7 +2,7 @@ import struct
 from enum import IntFlag, IntEnum
 
 from spherov2.commands import Commands
-from spherov2.helper import to_bytes, to_int
+from spherov2.helper import to_bytes, to_int, to_text_bytes, bound_value
 
 
 class AudioPlaybackModes(IntFlag):
@@ -52,8 +52,9 @@ class IO(Commands):
     _did = 26
 
     @staticmethod
-    def set_led(toy, s, s2, s3, s4, b, proc=None):  # Untested / Unknown Param Names
-        toy._execute(IO._encode(toy, 4, proc, [s, s2, s3, s4, b]))
+    def set_led(toy, led, r, g, b, proc=None):
+        """Payload layout from the official app (4 bytes); the meaning of each byte is not confirmed."""
+        toy._execute(IO._encode(toy, 4, proc, [led, r, g, b]))
 
     @staticmethod
     def play_audio_file(toy, sound, playback_mode: AudioPlaybackModes, proc=None):
@@ -88,8 +89,8 @@ class IO(Commands):
         toy._execute(IO._encode(toy, 28, proc, [*to_bytes(mask, 1), *values]))
 
     @staticmethod
-    def enable_color_tap_notify(toy, z, proc=None):  # Untested / Unknown Param Names
-        toy._execute(IO._encode(toy, 29, proc, [z]))
+    def enable_color_tap_notify(toy, enable: bool, proc=None):
+        toy._execute(IO._encode(toy, 29, proc, [int(enable)]))
 
     color_tap_notify = (26, 30, 0xff), lambda listener, p: listener(p.data[0])  # Untested / Unknown Param Names
 
@@ -98,8 +99,8 @@ class IO(Commands):
         toy._execute(IO._encode(toy, 45, proc, [x, y, r, g, b]))
 
     @staticmethod
-    def set_compressed_frame_player(toy, s_arr, proc=None):
-        toy._execute(IO._encode(toy, 46, proc, [*s_arr]))
+    def set_compressed_frame_player(toy, frame_data, proc=None):
+        toy._execute(IO._encode(toy, 46, proc, [*frame_data]))
 
     @staticmethod
     def set_compressed_frame_player_one_color(toy, r, g, b, proc=None):
@@ -107,20 +108,28 @@ class IO(Commands):
 
     @staticmethod
     def save_compressed_frame_player64_bit_frame(toy, frame_index, compressed_frame, proc=None):
+        """Stores one 8x8 frame. ``compressed_frame`` is 32 bytes: 4 bit-planes (palette index bit 0..3) of 8 rows,
+        bottom row first, most significant bit = leftmost pixel."""
+        if len(compressed_frame) != 32:
+            raise ValueError('compressed_frame must be 32 bytes (4 bit-planes x 8 rows)')
         toy._execute(IO._encode(toy, 48, proc, [*to_bytes(frame_index, 2), *compressed_frame]))
 
     @staticmethod
-    def save_compressed_frame_player_animation(toy, animation_id, fps: int, fade_animation:bool, palette_colors, frames_indexes, proc=None):
+    def save_compressed_frame_player_animation(toy, animation_id, fps: int, fade_animation: bool, palette_colors,
+                                               frames_indexes, proc=None):
+        """``palette_colors`` is a flat ``[r, g, b, r, g, b, ...]`` list of up to 16 colors."""
         toy._execute(IO._encode(
-            toy, 49, proc, [animation_id, fps % 31, int(fade_animation), len(palette_colors) // 3, *palette_colors, *struct.pack('>%dH' % (len(frames_indexes) + 1), len(frames_indexes), *frames_indexes)]))
+            toy, 49, proc, [animation_id, bound_value(1, fps, 30), int(fade_animation), len(palette_colors) // 3,
+                            *palette_colors,
+                            *struct.pack('>%dH' % (len(frames_indexes) + 1), len(frames_indexes), *frames_indexes)]))
 
     @staticmethod
     def play_compressed_frame_player_animation(toy, animation_id, proc=None):
         toy._execute(IO._encode(toy, 50, proc, [animation_id]))
 
     @staticmethod
-    def play_compressed_frame_player_frame(toy, i, proc=None):  # unknown names
-        toy._execute(IO._encode(toy, 51, proc, to_bytes(i, 2)))
+    def play_compressed_frame_player_frame(toy, frame_index, proc=None):
+        toy._execute(IO._encode(toy, 51, proc, to_bytes(frame_index, 2)))
 
     @staticmethod
     def get_compressed_frame_player_list_of_frames(toy, proc=None):
@@ -144,19 +153,23 @@ class IO(Commands):
         toy._execute(IO._encode(toy, 56, proc))
 
     @staticmethod
-    def override_compressed_frame_player_animation_global_settings(toy, fps:int, fade_options:FadeOverrideOptions, proc=None):  # Untested / Unknown Param Names
-        toy._execute(IO._encode(toy, 57, proc, [fps, fade_options]))
+    def override_compressed_frame_player_animation_global_settings(toy, fps: int, fade_options: FadeOverrideOptions,
+                                                                   proc=None):
+        """``fps`` 0 keeps each animation's own frame rate."""
+        toy._execute(IO._encode(toy, 57, proc, [bound_value(0, fps, 30), fade_options]))
 
     @staticmethod
     def set_compressed_frame_player_frame_rotation(toy, rotation: FrameRotationOptions, proc=None):
-        toy._execute(IO._encode(toy, 58, proc, [rotation.value]))
+        toy._execute(IO._encode(toy, 58, proc, [int(rotation)]))
 
     @staticmethod
-    def set_compressed_frame_player_text_scrolling(toy, str_to_display: str, r, g, b, speed: int, repeat: bool, proc=None):
-        toy._execute(IO._encode(toy, 59, proc, [r, g, b, speed % 0x1f, int(repeat), *[ord(c) for c in str_to_display[:25]], 0x00]))
+    def set_compressed_frame_player_text_scrolling(toy, text: str, r, g, b, speed: int, repeat: bool, proc=None):
+        """Scrolls up to 25 characters across the matrix. ``speed`` is frames per second, 1-30."""
+        toy._execute(IO._encode(toy, 59, proc, [r, g, b, bound_value(1, speed, 30), int(repeat),
+                                                *to_text_bytes(text)[:25], 0]))
 
     set_compressed_frame_player_text_scrolling_notify = (26, 60, 0xff), lambda listener, p: listener(
-        p.data[0])  # Untested / Unknown Param Names
+        TextScrollingReasonCodes(p.data[0]))
 
     @staticmethod
     def draw_compressed_frame_player_line(toy, x1, y1, x2, y2, r, g, b, proc=None):
@@ -169,16 +182,19 @@ class IO(Commands):
     compressed_frame_player_animation_complete_notify = (26, 63, 0xff), lambda listener, p: listener(p.data[0])
 
     @staticmethod
-    def assign_compressed_frame_player_frames_to_animation(toy, s, i, i_arr, proc=None):  # unknown names
-        toy._execute(IO._encode(toy, 64, proc, [s, *struct.pack('>%dH' % (len(i_arr) + 1), i, *i_arr)]))
+    def assign_compressed_frame_player_frames_to_animation(toy, animation_id, frames_indexes, proc=None):
+        toy._execute(IO._encode(toy, 64, proc, [
+            animation_id, *struct.pack('>%dH' % (len(frames_indexes) + 1), len(frames_indexes), *frames_indexes)]))
 
     @staticmethod
-    def save_compressed_frame_player_animation_without_frames(toy, s, s2, z, s3, s_arr, i, proc=None):  # unknown names
-        toy._execute(IO._encode(toy, 65, proc, [s, s2, int(z), s3, *s_arr, *to_bytes(i, 2)]))
+    def save_compressed_frame_player_animation_without_frames(toy, animation_id, fps: int, fade_animation: bool,
+                                                              palette_colors, frame_count: int, proc=None):
+        toy._execute(IO._encode(toy, 65, proc, [animation_id, bound_value(1, fps, 30), int(fade_animation),
+                                                len(palette_colors) // 3, *palette_colors, *to_bytes(frame_count, 2)]))
 
     @staticmethod
-    def set_compressed_frame_player_single_character(toy, r:int, g:int, b:int, character:str, proc=None):
-        toy._execute(IO._encode(toy, 66, proc, [r, g, b, ord(character)]))
+    def set_compressed_frame_player_single_character(toy, r: int, g: int, b: int, character, proc=None):
+        toy._execute(IO._encode(toy, 66, proc, [r, g, b, ord(character) if isinstance(character, str) else character]))
 
     @staticmethod
     def play_compressed_frame_player_animation_with_loop_option(toy, animation_id, loop, proc=None):
@@ -209,8 +225,10 @@ class IO(Commands):
         return FrameInfoTypes(toy._execute(IO._encode(toy, 76, proc)).data[0])
 
     @staticmethod
-    def save_compressed_frame_player16_bit_frame(toy, i, i2, i3, i4, i5, proc=None):  # unknown names
-        return to_int(toy._execute(IO._encode(toy, 77, proc, struct.pack('>5H', i, i2, i3, i4, i5))).data)
+    def save_compressed_frame_player16_bit_frame(toy, frame_index, plane0, plane1, plane2, plane3, proc=None):
+        """Returns the index the frame was saved at."""
+        return to_int(toy._execute(IO._encode(
+            toy, 77, proc, struct.pack('>5H', frame_index, plane0, plane1, plane2, plane3))).data)
 
     @staticmethod
     def release_led_requests(toy, proc=None):

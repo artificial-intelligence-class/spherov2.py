@@ -2,7 +2,6 @@ import importlib
 from functools import partial
 from typing import Iterable, List, Type, Callable
 
-from spherov2.commands.sphero import Sphero
 from spherov2.toy import Toy
 from spherov2.toy.bb8 import BB8
 from spherov2.toy.bb9e import BB9E
@@ -12,6 +11,7 @@ from spherov2.toy.ollie import Ollie
 from spherov2.toy.r2d2 import R2D2
 from spherov2.toy.r2q5 import R2Q5
 from spherov2.toy.rvr import RVR
+from spherov2.toy.sphero import Sphero
 from spherov2.toy.sprk2 import Sprk2
 
 
@@ -82,7 +82,9 @@ def find_toy(*, toy_name: str = None, **kwargs) -> Toy:
     """
     toys = find_toys(toy_names=[toy_name] if toy_name else None, **kwargs)
     if not toys:
-        raise ToyNotFoundError
+        wanted = toy_name or ', '.join(t.__name__ for t in kwargs.get('toy_types') or []) or 'Sphero toy'
+        raise ToyNotFoundError(f'No {wanted} found. Robots only advertise while awake: take it off the charger, '
+                               f'shake or tap it until it lights up, and make sure no other app is connected to it.')
     return toys[0]
 
 

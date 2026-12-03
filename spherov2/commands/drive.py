@@ -2,7 +2,7 @@ import struct
 from enum import IntFlag, IntEnum
 
 from spherov2.commands import Commands
-from spherov2.helper import to_bytes
+from spherov2.helper import to_bytes, to_float_bytes
 from spherov2.listeners.drive import MotorStall
 
 
@@ -79,28 +79,28 @@ class Drive(Commands):
         toy._execute(Drive._encode(toy, 7, proc, [speed, *to_bytes(heading, 2), drive_flags]))
 
     @staticmethod
-    def generic_raw_motor(toy, index: GenericRawMotorIndexes, mode: GenericRawMotorModes, speed, proc=None):
-        toy._execute(Drive._encode(toy, 11, proc, [index, mode, *speed]))
+    def generic_raw_motor(toy, index: GenericRawMotorIndexes, mode: GenericRawMotorModes, speed: int, proc=None):
+        toy._execute(Drive._encode(toy, 11, proc, [index, mode, speed]))
 
     @staticmethod
     def set_stabilization(toy, stabilization_index: StabilizationIndexes, proc=None):
         toy._execute(Drive._encode(toy, 12, proc, [stabilization_index]))
 
     @staticmethod
-    def set_control_system_type(toy, s, s2, proc=None):  # unknown name
-        toy._execute(Drive._encode(toy, 14, proc, [s, s2]))
+    def set_control_system_type(toy, control_system_type, controller_index, proc=None):
+        toy._execute(Drive._encode(toy, 14, proc, [control_system_type, controller_index]))
 
     @staticmethod
-    def set_pitch_torque_modification_value(toy, f, proc=None):  # Untested / Unknown Param Name
-        toy._execute(Drive._encode(toy, 15, proc, [f]))
+    def set_pitch_torque_modification_value(toy, value: float, proc=None):
+        toy._execute(Drive._encode(toy, 15, proc, to_float_bytes(value)))
 
     @staticmethod
-    def set_component_parameters(toy, s, s2, f_arr, proc=None):  # unknown name
-        toy._execute(Drive._encode(toy, 32, proc, [s, s2, *struct.pack('>%df' % len(f_arr), *f_arr)]))
+    def set_component_parameters(toy, component, parameter_set, values, proc=None):
+        toy._execute(Drive._encode(toy, 32, proc, [component, parameter_set, *to_float_bytes(*values)]))
 
     @staticmethod
-    def get_component_parameters(toy, s, s2, proc=None):  # unknown name
-        data = toy._execute(Drive._encode(toy, 33, proc, [s, s2])).data
+    def get_component_parameters(toy, component, parameter_set, proc=None):
+        data = toy._execute(Drive._encode(toy, 33, proc, [component, parameter_set])).data
         return struct.unpack('>%df' % (len(data) // 4), data)
 
     @staticmethod

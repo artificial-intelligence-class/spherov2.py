@@ -135,3 +135,5 @@ out
 gen
 .vscode/extensions.json
 .vscode/launch.json
+
+.venv/

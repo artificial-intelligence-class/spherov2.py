@@ -6,7 +6,7 @@ class SystemMode(Commands):
 
     @staticmethod
     def enable_desktoy_mode(toy, enable: bool, proc=None):
-        toy._execute(SystemMode.__encode(toy, 41, proc, [int(enable)]))
+        toy._execute(SystemMode._encode(toy, 41, proc, [int(enable)]))
 
     @staticmethod
     def get_out_of_box_state(toy, proc=None):
@@ -14,4 +14,4 @@ class SystemMode(Commands):
 
     @staticmethod
     def enable_out_of_box_state(toy, enable: bool, proc=None):
-        toy._execute(SystemMode.__encode(toy, 44, proc, [int(enable)]))
+        toy._execute(SystemMode._encode(toy, 44, proc, [int(enable)]))

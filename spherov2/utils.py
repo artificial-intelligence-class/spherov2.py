@@ -346,10 +346,7 @@ class ToyUtil:
     @staticmethod
     def set_matrix_pixel(toy: Toy, x: int, y: int, r: int, g: int, b: int, is_user_color: bool,
                          not_supported_handler: Callable[[], None] = None):
-        def _fallback():
-            not_supported_handler()
-
-        ToyUtil.set_led_matrix_pixel(toy, x, y, r, g, b, _fallback)
+        ToyUtil.set_led_matrix_pixel(toy, x, y, r, g, b, not_supported_handler)
 
     @staticmethod
     def set_led_matrix_pixel(toy: Toy, x: int, y: int, r: int, g: int, b: int,
@@ -362,10 +359,7 @@ class ToyUtil:
     @staticmethod
     def set_matrix_line(toy: Toy, x1: int, y1: int, x2: int, y2: int, r: int, g: int, b: int, is_user_color: bool,
                         not_supported_handler: Callable[[], None] = None):
-        def _fallback():
-            not_supported_handler()
-
-        ToyUtil.set_led_matrix_line(toy, x1, y1, x2, y2, r, g, b, _fallback)
+        ToyUtil.set_led_matrix_line(toy, x1, y1, x2, y2, r, g, b, not_supported_handler)
 
     @staticmethod
     def set_led_matrix_line(toy: Toy, x1: int, y1: int, x2: int, y2: int, r: int, g: int, b: int,
@@ -378,10 +372,7 @@ class ToyUtil:
     @staticmethod
     def set_matrix_fill(toy: Toy, x1: int, y1: int, x2: int, y2: int, r: int, g: int, b: int, is_user_color: bool,
                         not_supported_handler: Callable[[], None] = None):
-        def _fallback():
-            not_supported_handler()
-
-        ToyUtil.set_led_matrix_fill(toy, x1, y1, x2, y2, r, g, b, _fallback)
+        ToyUtil.set_led_matrix_fill(toy, x1, y1, x2, y2, r, g, b, not_supported_handler)
 
     @staticmethod
     def set_led_matrix_fill(toy: Toy, x1: int, y1: int, x2: int, y2: int, r: int, g: int, b: int,
@@ -392,7 +383,8 @@ class ToyUtil:
             not_supported_handler()
 
     @staticmethod
-    def set_matrix_rotation(toy: Toy, rotation:FrameRotationOptions, not_supported_handler: Callable[[], None] = None):
+    def set_matrix_rotation(toy: Toy, rotation: FrameRotationOptions,
+                            not_supported_handler: Callable[[], None] = None):
         if toy.implements(IO.set_compressed_frame_player_frame_rotation):
             toy.set_compressed_frame_player_frame_rotation(rotation)
         elif not_supported_handler:
@@ -402,11 +394,10 @@ class ToyUtil:
     def turn_off_leds(toy: Toy):
         if hasattr(toy, 'LEDs'):
             mapping = dict((e, 0) for e in toy.LEDs)
+            if isinstance(toy, RVR):
+                mapping.pop(RVR.LEDs.UNDERCARRIAGE_WHITE, None)
         else:
             mapping = None
-
-        if isinstance(toy, RVR):
-            mapping.pop(RVR.LEDs.UNDERCARRIAGE_WHITE)
 
         def __fallback():
             ToyUtil.set_main_led(toy, 0, 0, 0, False)
@@ -492,8 +483,12 @@ class ToyUtil:
             not_supported_handler()
 
     @staticmethod
-    def get_ambient_light_sensor_value(toy: Toy):
-        return toy.get_ambient_light_sensor_value()
+    def get_ambient_light_sensor_value(toy: Toy, not_supported_handler: Callable[[], None] = None):
+        if toy.implements(Sensor.get_ambient_light_sensor_value):
+            return toy.get_ambient_light_sensor_value()
+        if not_supported_handler:
+            not_supported_handler()
+        return None
 
     @staticmethod
     def add_listeners(toy: Toy, manager):
@@ -512,10 +507,15 @@ class ToyUtil:
                 hasattr(manager, '_robot_to_robot_infrared_message_received_notify'):
             toy.add_robot_to_robot_infrared_message_received_notify_listener(
                 manager._robot_to_robot_infrared_message_received_notify)
-        if hasattr(toy, 'add_sensor_streaming_data_notify_listener'):
-            toy.add_sensor_streaming_data_notify_listener(manager._sensor_streaming_data_notify)
-        if hasattr(toy, 'add_magnetometer_north_yaw_notify_listener'):
+        if hasattr(toy, 'add_magnetometer_north_yaw_notify_listener') and \
+                hasattr(manager, '_magnetometer_north_yaw_notify'):
             toy.add_magnetometer_north_yaw_notify_listener(manager._magnetometer_north_yaw_notify)
+        if hasattr(toy, 'add_set_compressed_frame_player_text_scrolling_notify') and \
+                hasattr(manager, '_text_scrolling_notify'):
+            toy.add_set_compressed_frame_player_text_scrolling_notify(manager._text_scrolling_notify)
+        if hasattr(toy, 'add_compressed_frame_player_animation_complete_notify_listener') and \
+                hasattr(manager, '_animation_complete_notify'):
+            toy.add_compressed_frame_player_animation_complete_notify_listener(manager._animation_complete_notify)
 
     @staticmethod
     def set_locator_flags(toy: Toy, flag: bool, not_supported_handler: Callable[[], None] = None):
@@ -594,9 +594,9 @@ class ToyUtil:
     @staticmethod
     def send_robot_to_robot_infrared_message(toy: Toy, channel: int, intensity: int,
                                              not_supported_handler: Callable[[], None] = None):
-        # if toy.implements(Sensor.send_robot_to_robot_infrared_message): TODO: BOLT
-        #     toy.send_robot_to_robot_infrared_message(channel, intensity, intensity, intensity, intensity)
-        if toy.implements(Sensor.send_infrared_message):
+        if toy.implements(Sensor.send_robot_to_robot_infrared_message):  # BOLT
+            toy.send_robot_to_robot_infrared_message(channel, intensity, intensity, intensity, intensity)
+        elif toy.implements(Sensor.send_infrared_message):  # RVR
             toy.send_infrared_message(channel, intensity, intensity, intensity, intensity)
         elif not_supported_handler:
             not_supported_handler()
@@ -604,8 +604,10 @@ class ToyUtil:
     @staticmethod
     def listen_for_robot_to_robot_infrared_message(toy: Toy, channels: Iterable[int], duration: int,
                                                    not_supported_handler: Callable[[], None] = None):
-        # TODO: BOLT
-        if toy.implements(Sensor.enable_robot_infrared_message_notify):
+        if toy.implements(Sensor.listen_for_robot_to_robot_infrared_message):  # BOLT: one request per channel
+            for channel in channels:
+                toy.listen_for_robot_to_robot_infrared_message(channel, duration)
+        elif toy.implements(Sensor.enable_robot_infrared_message_notify):  # RVR: reports every channel
             toy.enable_robot_infrared_message_notify(True)
         elif not_supported_handler:
             not_supported_handler()
@@ -629,9 +631,10 @@ class ToyUtil:
             not_supported_handler()
 
     @staticmethod
-    def scroll_matrix_text(toy: Toy, text:str, color: Color, fps: int, not_supported_handler: Callable[[], None] = None):
+    def scroll_matrix_text(toy: Toy, text: str, color: Color, fps: int, repeat: bool = False,
+                           not_supported_handler: Callable[[], None] = None):
         if toy.implements(IO.set_compressed_frame_player_text_scrolling):
-            toy.set_compressed_frame_player_text_scrolling(text, color.r, color.g, color.b, fps, False)
+            toy.set_compressed_frame_player_text_scrolling(text, color.r, color.g, color.b, fps, repeat)
         elif not_supported_handler:
             not_supported_handler()
 

@@ -40,10 +40,10 @@ class EventType(Enum):
     on_gyro_max = auto()  # [f.Sphero, f.Mini, f.Ollie, f.BB8, f.BB9E, f.BOLT, f.Mini]
     on_charging = auto()  # [f.Sphero, f.Ollie, f.BB8, f.BB9E, f.R2D2, f.R2Q5, f.BOLT]
     on_not_charging = auto()  # [f.Sphero, f.Ollie, f.BB8, f.BB9E, f.R2D2, f.R2Q5, f.BOLT]
-    on_magnetometer_north_yaw = auto()  # [f.BOLT]
-    on_sensor_streaming_data = auto()  # [f.BOLT]
-    on_ir_message = auto()  # [f.BOLT, f.RVR] TODO
-    on_color = auto()  # [f.RVR] TODO
+    on_magnetometer_north_yaw = auto()  # [f.BOLT] listener(api, north_yaw)
+    on_sensor_streaming_data = auto()  # [all] listener(api, sensor_data_dict)
+    on_ir_message = auto()  # [f.BOLT, f.RVR] listener(api, channel); call listen_for_ir_message first
+    on_color = auto()  # [f.RVR] listener(api, color)
 
 
 class LedManager:
@@ -104,6 +104,9 @@ class SpheroEduAPI:
         self.__last_message = None
         self.__should_land = self.__free_falling = False
         self.__compass_zero = None
+        self.__compass_calibrated = threading.Event()
+        self.__text_scrolling_done = threading.Event()
+        self.__text_scrolling_done.set()
 
         self.__listeners = defaultdict(set)
         ToyUtil.add_listeners(toy, self)
@@ -129,10 +132,11 @@ class SpheroEduAPI:
 
     def __exit__(self, *args):
         self.__stopped.set()
-        self.__thread.join()
+        if self.__thread is not None and self.__thread.is_alive():
+            self.__thread.join()
         try:
             ToyUtil.sleep(self.__toy)
-        except:
+        except Exception:
             pass
         self.__toy.__exit__(*args)
 
@@ -282,24 +286,34 @@ class SpheroEduAPI:
         """Resets the heading calibration (aim) angle to use the current direction of the robot as 0°."""
         ToyUtil.reset_heading(self.__toy)
 
-    def calibrate_compass(self):
-        """
-        Calibrates the compass
-        """
-        if isinstance(self.__toy, BOLT):
-            self.__compass_zero = None
-            ToyUtil.calibrate_compass(self.__toy)
-            while self.__compass_zero is None:
-                time.sleep(0.1)
+    def calibrate_compass(self, timeout: float = 15.0):
+        """For Sphero BOLT: spins the robot to find magnetic north. Keep BOLT away from metal and magnets.
+        Required before :func:`set_compass_direction` and :func:`get_compass_direction`.
 
-    def set_compass_direction(self, direction:int):
-        """
-        Sets the direction relative to compass zero
-        """
+        :raise TimeoutError: if the robot does not report north within ``timeout`` seconds."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        self.__compass_zero = None
+        self.__compass_calibrated.clear()
+        ToyUtil.calibrate_compass(self.__toy)
+        if not self.__compass_calibrated.wait(timeout):
+            raise TimeoutError('Compass calibration did not finish; move BOLT away from metal and try again')
+        # same follow-up as the official app: hold the current heading, then clear the calibration lights
+        self.set_heading(self.__heading)
+        time.sleep(1)
+        self.set_main_led(Color(0, 0, 0))
+
+    def set_compass_direction(self, direction: int):
+        """For Sphero BOLT: turns to face ``direction`` degrees relative to magnetic north (0 = north, 90 = east).
+        Call :func:`calibrate_compass` first."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        self.__require_compass()
+        self.set_heading(self.__compass_zero + direction)
+
+    def __require_compass(self):
         if self.__compass_zero is None:
-            raise Exception("Compass is not calibrated")
-        self.__heading = (self.__compass_zero + direction) % 360
-        ToyUtil.roll_start(self.__toy, self.__heading, self.__speed)
+            raise RuntimeError('Calibrate the compass with calibrate_compass() before using compass directions')
 
     # Star Wars Droid Movements
     def play_animation(self, animation: IntEnum):
@@ -343,6 +357,10 @@ class SpheroEduAPI:
         """Changes the color of the main LED light, or the full matrix on Sphero BOLT. Set this using RGB
         (red, green, blue) values on a scale of 0 - 255. For example, ``set_main_led(Color(r=90, g=255, b=90))``."""
         self.__leds['main'] = bound_color(color, self.__leds['main'])
+        if isinstance(self.__toy, BOLT):  # the main LED is the whole matrix
+            for x in range(8):
+                for y in range(8):
+                    self.__leds[f'{x}:{y}'] = self.__leds['main']
         ToyUtil.set_main_led(self.__toy, **self.__leds['main']._asdict(), is_user_color=False)
 
     def set_front_led(self, color: Color):
@@ -490,60 +508,83 @@ class SpheroEduAPI:
         if isinstance(self.__toy, BOLT):
             ToyUtil.set_matrix_rotation(self.__toy, rotation)
 
-    def scroll_matrix_text(self, text: str, color: Color, fps: int, wait: bool):
-        """
-        Scrolls text on the matrix, with specified color.
-        text max 25 characters
-        Fps 1 to 30
-        wait : if the programs wait until completion
-        """
-        # TODO Implement wait
-        if isinstance(self.__toy, BOLT):
-            ToyUtil.scroll_matrix_text(self.__toy, text, color, fps)
+    def scroll_matrix_text(self, text: str, color: Color, fps: int = 10, wait: bool = True, timeout: float = 60.0):
+        """For Sphero BOLT: scrolls up to 25 characters of ``text`` across the matrix in ``color``, at ``fps`` (1-30)
+        frames per second. With ``wait`` (the default, as in Sphero Edu) this returns once the text has scrolled
+        past."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        color = bound_color(color, Color(0, 0, 0))
+        self.__text_scrolling_done.clear()
+        ToyUtil.scroll_matrix_text(self.__toy, text[:25], color, bound_value(1, fps, 30))
+        if wait:
+            self.__text_scrolling_done.wait(timeout)
 
-    def set_matrix_character(self, character:str, color:Color):
-        """
-        Sets a character on the matrix with color specified
-        """
+    def _text_scrolling_notify(self, reason):
+        self.__text_scrolling_done.set()
+
+    def set_matrix_character(self, character: str, color: Color):
+        """For Sphero BOLT: shows a single character on the matrix, e.g. ``set_matrix_character('A', Color(0, 255, 0))``."""
         if isinstance(self.__toy, BOLT):
-            ToyUtil.set_matrix_character(self.__toy, character, color)
+            ToyUtil.set_matrix_character(self.__toy, character[:1], bound_color(color, Color(0, 0, 0)))
+
+    @staticmethod
+    def __check_matrix_point(*coords):
+        for c in coords:
+            if not 0 <= c <= 7:
+                raise ValueError(f'Matrix coordinates go from 0 to 7, got {c}')
+
+    def __cache_matrix_pixel(self, x, y, color):
+        key = f'{x}:{y}'
+        self.__leds[key] = bound_color(color, self.__leds[key])
+        return self.__leds[key]
 
     def set_matrix_pixel(self, x: int, y: int, color: Color):
-        """For Sphero BOLT: Changes the color of BOLT's matrix at X and Y value. 8x8
-        """
-        strMapLoc: str = str(x) + ':' + str(y)
-        self.__leds[strMapLoc] = bound_color(color, self.__leds[strMapLoc])
-        ToyUtil.set_matrix_pixel(self.__toy, x, y, **self.__leds[strMapLoc]._asdict(), is_user_color=False)
+        """For Sphero BOLT: changes the color of one pixel of the 8x8 matrix; ``x`` and ``y`` go from 0 to 7."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        self.__check_matrix_point(x, y)
+        color = self.__cache_matrix_pixel(x, y, color)
+        ToyUtil.set_matrix_pixel(self.__toy, x, y, *color, is_user_color=False)
 
     def set_matrix_line(self, x1: int, y1: int, x2: int, y2: int, color: Color):
-        """For Sphero BOLT: Changes the color of BOLT's matrix from x1,y1 to x2,y2 in a line. 8x8
-        """
-        if isinstance(self.__toy, BOLT):
-            dx = x2 - x1
-            dy = y2 - y1
-            if (dx != 0 and dy != 0 and dx != dy) or (dx == 0 and dy == 0):
-                raise Exception("Can only draw straight lines and diagonals")
-            line_length = max(dx, dy)
-            for line_increment in range(line_length):
-                x_ = x1 + (dx / line_length) * line_increment
-                y_ = x1 + (dx / line_length) * line_increment
-                strMapLoc: str = str(x_) + ':' + str(y_)
-                self.__leds[strMapLoc] = bound_color(color, self.__leds[strMapLoc])
-            ToyUtil.set_matrix_line(self.__toy, x1, y1, x2, y2, color.r, color.g, color.b, is_user_color=False)
+        """For Sphero BOLT: draws a line on the 8x8 matrix from (x1, y1) to (x2, y2), endpoints included."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        self.__check_matrix_point(x1, y1, x2, y2)
+        color = bound_color(color, Color(0, 0, 0))
+        # Bresenham, to keep the local copy of the matrix in step with what the robot draws
+        dx, dy = abs(x2 - x1), -abs(y2 - y1)
+        sx, sy = (1 if x1 < x2 else -1), (1 if y1 < y2 else -1)
+        x, y, err = x1, y1, dx + dy
+        while True:
+            self.__cache_matrix_pixel(x, y, color)
+            if x == x2 and y == y2:
+                break
+            e2 = 2 * err
+            if e2 >= dy:
+                err += dy
+                x += sx
+            if e2 <= dx:
+                err += dx
+                y += sy
+        ToyUtil.set_matrix_line(self.__toy, x1, y1, x2, y2, *color, is_user_color=False)
 
     def set_matrix_fill(self, x1: int, y1: int, x2: int, y2: int, color: Color):
-        """For Sphero BOLT: Changes the color of BOLT's matrix from x1,y1 to x2,y2 in a box. 8x8
-        """
-        if isinstance(self.__toy, BOLT):
-            x_min = min(x1, x2)
-            x_max = max(x1, x2)
-            y_min = min(y1, y2)
-            y_max = max(y1, y2)
-            for x_ in range(x_min, x_max + 1):
-                for y_ in range(y_min, y_max + 1):
-                    strMapLoc: str = str(x_) + ':' + str(y_)
-                    self.__leds[strMapLoc] = bound_color(color, self.__leds[strMapLoc])
-            ToyUtil.set_matrix_fill(self.__toy, x1, y1, x2, y2, color.r, color.g, color.b, is_user_color=False)
+        """For Sphero BOLT: fills the rectangle between corners (x1, y1) and (x2, y2) of the 8x8 matrix."""
+        if not isinstance(self.__toy, BOLT):
+            return
+        self.__check_matrix_point(x1, y1, x2, y2)
+        color = bound_color(color, Color(0, 0, 0))
+        for x in range(min(x1, x2), max(x1, x2) + 1):
+            for y in range(min(y1, y2), max(y1, y2) + 1):
+                self.__cache_matrix_pixel(x, y, color)
+        ToyUtil.set_matrix_fill(self.__toy, x1, y1, x2, y2, *color, is_user_color=False)
+
+    def get_matrix_pixel(self, x: int, y: int) -> Color:
+        """For Sphero BOLT: the last color this program set on a matrix pixel."""
+        self.__check_matrix_point(x, y)
+        return self.__leds[f'{x}:{y}']
 
 
     # Sphero RVR Lights
@@ -648,6 +689,8 @@ class SpheroEduAPI:
             if index != self.__sensor_data['color_index'] and index < 255 and color['confidence'] >= 0.71:
                 self.__sensor_data['color_index'] = index
                 self.__call_event_listener(EventType.on_color, Color(int(color['r']), int(color['g']), int(color['b'])))
+        if self.__listeners[EventType.on_sensor_streaming_data]:
+            self.__call_event_listener(EventType.on_sensor_streaming_data, dict(self.__sensor_data))
 
     def __process_falling(self, a):
         self.__falling_v = (self.__falling_v + a * 3) / 4
@@ -661,12 +704,17 @@ class SpheroEduAPI:
             self.__last_non_fall = cur
             self.__free_falling = False
         if self.__should_land and (
-                self.__falling_v < -1.1 or self.__falling_v > 1.1 if self.__stabilization else a < -.8 or a > -.8):
+                (self.__falling_v < -1.1 or self.__falling_v > 1.1) if self.__stabilization else (a < -.8 or a > .8)):
             self.__call_event_listener(EventType.on_landing)
             self.__should_land = False
 
     def _collision_detected_notify(self, args):
-        self.__call_event_listener(EventType.on_collision)
+        # as in Sphero Edu, the first collision after a free fall is the landing, not a collision
+        if self.__should_land:
+            self.__should_land = False
+            self.__call_event_listener(EventType.on_landing)
+        else:
+            self.__call_event_listener(EventType.on_collision)
 
     def _battery_state_changed_notify(self, state: BatteryVoltageAndStateStates):
         if state == BatteryVoltageAndStateStates.CHARGED or state == BatteryVoltageAndStateStates.CHARGING:
@@ -677,12 +725,10 @@ class SpheroEduAPI:
     def _gyro_max_notify(self, flags):
         self.__call_event_listener(EventType.on_gyro_max)
 
-    def _magnetometer_north_yaw_notify(self, flags):
-        self.__compass_zero = flags
-        self.__call_event_listener(EventType.on_magnetometer_north_yaw)
-
-    def _sensor_streaming_data_notify(self, flags):
-        self.__call_event_listener(EventType.on_sensor_streaming_data)
+    def _magnetometer_north_yaw_notify(self, yaw: int):
+        self.__compass_zero = yaw % 360
+        self.__compass_calibrated.set()
+        self.__call_event_listener(EventType.on_magnetometer_north_yaw, self.__compass_zero)
 
     def get_acceleration(self):
         """Provides motion acceleration data along a given axis measured by the Accelerometer, in g's, where g =
@@ -765,22 +811,29 @@ class SpheroEduAPI:
         return self.__leds.get('main', None)
 
     # Sphero BOLT Sensors
-    # TODO verify that it is the same value as API (relative to current heading or reset heading)
     def get_compass_direction(self):
-        """
-        Returns compass 0. None if compass not calibrated
-        """
-        return self.__compass_zero
+        """For Sphero BOLT: the direction the robot is facing relative to magnetic north, from 0 to 359 degrees.
+        Call :func:`calibrate_compass` first."""
+        if not isinstance(self.__toy, BOLT):
+            return 0
+        self.__require_compass()
+        orientation = self.get_orientation()
+        if orientation is None:
+            return None
+        return ((360 - orientation['yaw']) % 360 - self.__compass_zero) % 360  # same formula as Sphero Edu
 
     def get_luminosity_direct(self):
-        """similar to get_luminosity, however this is a more direct call to the sphero to get a value directly"""
+        """Like :func:`get_luminosity`, but asks the robot now instead of using the latest streamed value."""
         return ToyUtil.get_ambient_light_sensor_value(self.__toy)
 
     def get_luminosity(self):
         """Provides the light intensity from 0 - 100,000 lux, where 0 lux is full darkness and 30,000-100,000 lux is
         direct sunlight. You may need to adjust a condition based on luminosity in different environments as light
         intensity can vary greatly between rooms."""
-        return self.__sensor_data.get('ambient_light', None)
+        light = self.__sensor_data.get('ambient_light', None)
+        if isinstance(light, dict):  # streamed as {'ambient_light': v} (BOLT) or {'light': v} (RVR)
+            light = next(iter(light.values()), None)
+        return light
 
     def get_last_ir_message(self):
         """Returns which channel the last infrared message was received on. You need to declare the ``on_ir_message``
@@ -880,7 +933,7 @@ class SpheroEduAPI:
             channels = (channels,)
         if len(channels) > 0:
             ToyUtil.listen_for_robot_to_robot_infrared_message(
-                self.__toy, map(lambda v: bound_value(0, v, 7), channels), bound_value(0, duration, 0xFFFFFFFF))
+                self.__toy, [bound_value(0, v, 7) for v in channels], bound_value(0, duration, 0xFFFFFFFF))
 
     def _robot_to_robot_infrared_message_received_notify(self, infrared_code: int):
         self.__last_message = infrared_code
@@ -912,4 +965,4 @@ class SpheroEduAPI:
         if listener:
             self.__listeners[event_type].add(listener)
         else:
-            del self.__listeners[event_type]
+            self.__listeners.pop(event_type, None)

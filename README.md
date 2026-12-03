@@ -76,6 +76,24 @@ with SpheroEduAPI(toy) as api:
     api.spin(360, 1)
 ```
 
+## Checking the library
+
+The command layer is checked against the official Sphero Edu Android app: `tools/extract_commands.py` reads the
+decompiled app and writes `tools/sphero_catalog.json` (every command's device/command id, byte layout, which toys use
+it and on which processor). Three checks use it:
+
+```sh
+python tools/audit.py                     # offline: every command encodes exactly like the app, every toy routes it
+                                          # to the same processor
+python -m unittest discover tests         # offline: full SpheroEduAPI sessions against a virtual robot
+python tools/hardware_check.py [--drive]  # a real robot: runs each feature and reports anything the firmware rejects
+```
+
+`spherov2.adapter.fake_adapter.FakeAdapter` is the virtual robot used by the tests; pass it as `adapter=` to develop
+without hardware.
+
+Bootloader and factory-test commands are deliberately not exposed on the toys.
+
 ## Acknowledgments
 
 This library is made for educational purposes.  It is used by students in [CIS 521 - Artificial Intelligence](http://artificial-intelligence-class.org/) at the University of Pennsylvania, where we use Sphero robots to help teach the foundations of AI.

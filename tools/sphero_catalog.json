@@ -1,0 +1,5773 @@
+{
+ "commands": {
+  "animatronic.enable_head_reset_to_zero_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 57,
+   "did": 23,
+   "group": "animatronic",
+   "java": "EnableHeadResetToZeroNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_head_reset_to_zero_notify",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.enable_idle_animations": {
+   "args": [
+    "u8"
+   ],
+   "cid": 44,
+   "did": 23,
+   "group": "animatronic",
+   "java": "EnableIdleAnimations",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_idle_animations",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.enable_leg_action_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 42,
+   "did": 23,
+   "group": "animatronic",
+   "java": "EnableLegActionNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_leg_action_notify",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.enable_trophy_mode": {
+   "args": [
+    "u8"
+   ],
+   "cid": 45,
+   "did": 23,
+   "group": "animatronic",
+   "java": "EnableTrophyMode",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_trophy_mode",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.get_head_position": {
+   "args": [],
+   "cid": 20,
+   "did": 23,
+   "group": "animatronic",
+   "java": "GetHeadPosition",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_head_position",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "head_position"
+   ],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.get_leg_action": {
+   "args": [],
+   "cid": 37,
+   "did": 23,
+   "group": "animatronic",
+   "java": "GetLegAction",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_leg_action",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "action_id"
+   ],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.get_leg_position": {
+   "args": [],
+   "cid": 22,
+   "did": 23,
+   "group": "animatronic",
+   "java": "GetLegPosition",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_leg_position",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "leg_position"
+   ],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.get_trophy_mode_enabled": {
+   "args": [],
+   "cid": 46,
+   "did": 23,
+   "group": "animatronic",
+   "java": "GetTrophyModeEnabled",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_trophy_mode_enabled",
+   "response": [],
+   "response_names": [
+    "is_enabled"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.head_reset_to_zero_notify": {
+   "cid": 58,
+   "did": 23,
+   "group": "animatronic",
+   "java": "HeadResetToZeroNotify",
+   "kind": "notify",
+   "name": "head_reset_to_zero_notify",
+   "response": []
+  },
+  "animatronic.leg_action_complete_notify": {
+   "cid": 38,
+   "did": 23,
+   "group": "animatronic",
+   "java": "LegActionCompleteNotify",
+   "kind": "notify",
+   "name": "leg_action_complete_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "action_id"
+   ]
+  },
+  "animatronic.perform_leg_action": {
+   "args": [
+    "u8"
+   ],
+   "cid": 13,
+   "did": 23,
+   "group": "animatronic",
+   "java": "PerformLegAction",
+   "java_args": [
+    "R2LegActions"
+   ],
+   "kind": "command",
+   "name": "perform_leg_action",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.play_animation": {
+   "args": [
+    "u16"
+   ],
+   "cid": 5,
+   "did": 23,
+   "group": "animatronic",
+   "java": "PlayAnimation",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "play_animation",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.play_animation_complete_notify": {
+   "cid": 17,
+   "did": 23,
+   "group": "animatronic",
+   "java": "PlayAnimationCompleteNotify",
+   "kind": "notify",
+   "name": "play_animation_complete_notify",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "animation_index"
+   ]
+  },
+  "animatronic.set_head_position": {
+   "args": [
+    "f32"
+   ],
+   "cid": 15,
+   "did": 23,
+   "group": "animatronic",
+   "java": "SetHeadPosition",
+   "java_args": [
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_head_position",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.set_leg_position": {
+   "args": [
+    "f32"
+   ],
+   "cid": 21,
+   "did": 23,
+   "group": "animatronic",
+   "java": "SetLegPosition",
+   "java_args": [
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_leg_position",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "animatronic.stop_animation": {
+   "args": [],
+   "cid": 43,
+   "did": 23,
+   "group": "animatronic",
+   "java": "StopAnimation",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_animation",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "apiAndShell.get_api_protocol_version": {
+   "args": [],
+   "cid": 1,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "GetApiProtocolVersion",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_api_protocol_version",
+   "response": [
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "major_version",
+    "minor_version"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "apiAndShell.get_supported_cids": {
+   "args": [
+    "u8"
+   ],
+   "cid": 6,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "GetSupportedCids",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "get_supported_cids",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "cids"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "apiAndShell.get_supported_dids": {
+   "args": [],
+   "cid": 5,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "GetSupportedDids",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_supported_dids",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "dids"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "apiAndShell.ping": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 0,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "Ping",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "ping",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "data"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "apiAndShell.send_command_to_shell": {
+   "args": [
+    "str"
+   ],
+   "cid": 2,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "SendCommandToShell",
+   "java_args": [
+    "str"
+   ],
+   "kind": "command",
+   "name": "send_command_to_shell",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "apiAndShell.send_string_to_console": {
+   "cid": 3,
+   "did": 16,
+   "group": "apiAndShell",
+   "java": "SendStringToConsole",
+   "kind": "notify",
+   "name": "send_string_to_console"
+  },
+  "async.battery_state_changed_notify": {
+   "cid": 1,
+   "did": 255,
+   "group": "async",
+   "java": "BatteryStateChangedNotify",
+   "kind": "notify",
+   "name": "battery_state_changed_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "power_state"
+   ]
+  },
+  "async.collision_detected_notify": {
+   "cid": 7,
+   "did": 255,
+   "group": "async",
+   "java": "CollisionDetectedNotify",
+   "kind": "notify",
+   "name": "collision_detected_notify",
+   "response": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u32"
+   ],
+   "response_names": [
+    "acceleration_x",
+    "acceleration_y",
+    "acceleration_z",
+    "power_x",
+    "power_y",
+    "speed",
+    "time",
+    "x_axis",
+    "y_axis"
+   ]
+  },
+  "async.did_sleep_notify": {
+   "cid": 20,
+   "did": 255,
+   "group": "async",
+   "java": "DidSleepNotify",
+   "kind": "notify",
+   "name": "did_sleep_notify",
+   "response": []
+  },
+  "async.gyro_max_notify": {
+   "cid": 12,
+   "did": 255,
+   "group": "async",
+   "java": "GyroMaxNotify",
+   "kind": "notify",
+   "name": "gyro_max_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "exceeded_limits"
+   ]
+  },
+  "async.sensor_streaming_data_notify": {
+   "cid": 3,
+   "did": 255,
+   "group": "async",
+   "java": "SensorStreamingDataNotify",
+   "kind": "notify",
+   "name": "sensor_streaming_data_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "sensor_data"
+   ]
+  },
+  "async.will_sleep_notify": {
+   "cid": 5,
+   "did": 255,
+   "group": "async",
+   "java": "WillSleepNotify",
+   "kind": "notify",
+   "name": "will_sleep_notify",
+   "response": []
+  },
+  "bootloader.begin_reflash": {
+   "args": [],
+   "cid": 2,
+   "did": 1,
+   "group": "bootloader",
+   "java": "BeginReflash",
+   "java_args": [],
+   "kind": "command",
+   "name": "begin_reflash",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "bootloader.here_is_page": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 3,
+   "did": 1,
+   "group": "bootloader",
+   "java": "HereIsPage",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "here_is_page",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "bootloader.jump_to_main": {
+   "args": [],
+   "cid": 4,
+   "did": 1,
+   "group": "bootloader",
+   "java": "JumpToMain",
+   "java_args": [],
+   "kind": "command",
+   "name": "jump_to_main",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "connection.get_bluetooth_advertising_name": {
+   "args": [],
+   "cid": 5,
+   "did": 25,
+   "group": "connection",
+   "java": "GetBluetoothAdvertisingName",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_bluetooth_advertising_name",
+   "response": [],
+   "response_names": [
+    "name"
+   ],
+   "toys": {
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "connection.get_bluetooth_name": {
+   "args": [],
+   "cid": 4,
+   "did": 25,
+   "group": "connection",
+   "java": "GetBluetoothName",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_bluetooth_name",
+   "response": [],
+   "response_names": [
+    "name"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "connection.set_bluetooth_name": {
+   "args": [
+    "str"
+   ],
+   "cid": 3,
+   "did": 25,
+   "group": "connection",
+   "java": "SetBluetoothName",
+   "java_args": [
+    "str"
+   ],
+   "kind": "command",
+   "name": "set_bluetooth_name",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "core.enable_battery_state_changed_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 33,
+   "did": 0,
+   "group": "core",
+   "java": "EnableBatteryStateChangedNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_battery_state_changed_notify",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.get_bluetooth_info": {
+   "args": [],
+   "cid": 17,
+   "did": 0,
+   "group": "core",
+   "java": "GetBluetoothInfo",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_bluetooth_info",
+   "response": [],
+   "response_names": [
+    "address",
+    "name"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.get_charger_state": {
+   "args": [],
+   "cid": 38,
+   "did": 0,
+   "group": "core",
+   "java": "GetChargerState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_charger_state",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "state"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.get_factory_config_block_crc": {
+   "args": [],
+   "cid": 39,
+   "did": 0,
+   "group": "core",
+   "java": "GetFactoryConfigBlockCrc",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_factory_config_block_crc",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "crc"
+   ],
+   "toys": {
+    "BB8": null,
+    "SPRKPlus": null
+   }
+  },
+  "core.get_power_state": {
+   "args": [],
+   "cid": 32,
+   "did": 0,
+   "group": "core",
+   "java": "GetPowerState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_power_state",
+   "response": [
+    "u8",
+    "u8",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "number_of_charges",
+    "record_version",
+    "state",
+    "time_since_last_charge",
+    "voltage"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.get_versions": {
+   "args": [],
+   "cid": 2,
+   "did": 0,
+   "group": "core",
+   "java": "GetVersions",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_versions",
+   "response": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "bootloader_version",
+    "hardware_version_code",
+    "main_app_version_major",
+    "main_app_version_minor",
+    "model_number",
+    "orb_basic_version",
+    "overlay_version",
+    "record_version"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.jump_to_bootloader": {
+   "args": [],
+   "cid": 48,
+   "did": 0,
+   "group": "core",
+   "java": "JumpToBootloader",
+   "java_args": [],
+   "kind": "command",
+   "name": "jump_to_bootloader",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.ping": {
+   "args": [],
+   "cid": 1,
+   "did": 0,
+   "group": "core",
+   "java": "Ping",
+   "java_args": [],
+   "kind": "command",
+   "name": "ping",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.set_bluetooth_name": {
+   "args": [
+    "str"
+   ],
+   "cid": 16,
+   "did": 0,
+   "group": "core",
+   "java": "SetBluetoothName",
+   "java_args": [
+    "str"
+   ],
+   "kind": "command",
+   "name": "set_bluetooth_name",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.set_inactivity_timeout": {
+   "args": [
+    "u16"
+   ],
+   "cid": 37,
+   "did": 0,
+   "group": "core",
+   "java": "SetInactivityTimeout",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "set_inactivity_timeout",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "core.sleep": {
+   "args": [
+    "u16",
+    "u8",
+    "u16"
+   ],
+   "cid": 34,
+   "did": 0,
+   "group": "core",
+   "java": "Sleep",
+   "java_args": [
+    "IntervalOptions",
+    "u8",
+    "u16"
+   ],
+   "kind": "command",
+   "name": "sleep",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "drive.drive_with_heading": {
+   "args": [
+    "u8",
+    "u16",
+    "u8"
+   ],
+   "cid": 7,
+   "did": 22,
+   "group": "drive",
+   "java": "DriveWithHeading",
+   "java_args": [
+    "u8",
+    "u16",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "drive_with_heading",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.enable_motor_fault_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 39,
+   "did": 22,
+   "group": "drive",
+   "java": "EnableMotorFaultNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_motor_fault_notify",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.enable_motor_stall_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 37,
+   "did": 22,
+   "group": "drive",
+   "java": "EnableMotorStallNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_motor_stall_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "drive.generic_raw_motor": {
+   "args": [
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 11,
+   "did": 22,
+   "group": "drive",
+   "java": "GenericRawMotor",
+   "java_args": [
+    "GenericRawMotorIndexes",
+    "GenericRawMotorModes",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "generic_raw_motor",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroHugo": 1
+   }
+  },
+  "drive.get_component_parameters": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 33,
+   "did": 22,
+   "group": "drive",
+   "java": "GetComponentParameters",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "get_component_parameters",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "parameters"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.get_motor_fault_state": {
+   "args": [],
+   "cid": 41,
+   "did": 22,
+   "group": "drive",
+   "java": "GetMotorFaultState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_motor_fault_state",
+   "response": [],
+   "response_names": [
+    "is_fault"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.motor_fault_notify": {
+   "cid": 40,
+   "did": 22,
+   "group": "drive",
+   "java": "MotorFaultNotify",
+   "kind": "notify",
+   "name": "motor_fault_notify",
+   "response": [],
+   "response_names": [
+    "is_fault"
+   ]
+  },
+  "drive.motor_stall_notify": {
+   "cid": 38,
+   "did": 22,
+   "group": "drive",
+   "java": "MotorStallNotify",
+   "kind": "notify",
+   "name": "motor_stall_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "is_triggered",
+    "motor_index"
+   ]
+  },
+  "drive.reset_yaw": {
+   "args": [],
+   "cid": 6,
+   "did": 22,
+   "group": "drive",
+   "java": "ResetYaw",
+   "java_args": [],
+   "kind": "command",
+   "name": "reset_yaw",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.set_component_parameters": {
+   "args": [
+    "u8",
+    "u8",
+    "f32[]"
+   ],
+   "cid": 32,
+   "did": 22,
+   "group": "drive",
+   "java": "SetComponentParameters",
+   "java_args": [
+    "u8",
+    "u8",
+    "f32[]"
+   ],
+   "kind": "command",
+   "name": "set_component_parameters",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.set_control_system_type": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 14,
+   "did": 22,
+   "group": "drive",
+   "java": "SetControlSystemType",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_control_system_type",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.set_custom_control_system_timeout": {
+   "args": [
+    "u16"
+   ],
+   "cid": 34,
+   "did": 22,
+   "group": "drive",
+   "java": "SetCustomControlSystemTimeout",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "set_custom_control_system_timeout",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.set_pitch_torque_modification_value": {
+   "args": [
+    "f32"
+   ],
+   "cid": 15,
+   "did": 22,
+   "group": "drive",
+   "java": "SetPitchTorqueModificationValue",
+   "java_args": [
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_pitch_torque_modification_value",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroHugo": 1
+   }
+  },
+  "drive.set_raw_motors": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 1,
+   "did": 22,
+   "group": "drive",
+   "java": "SetRawMotors",
+   "java_args": [
+    "RawMotorModes",
+    "u8",
+    "RawMotorModes",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_raw_motors",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "drive.set_stabilization": {
+   "args": [
+    "u8"
+   ],
+   "cid": 12,
+   "did": 22,
+   "group": "drive",
+   "java": "SetStabilization",
+   "java_args": [
+    "StabilizationIndexes"
+   ],
+   "kind": "command",
+   "name": "set_stabilization",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "factoryTest.enable_extended_life_test": {
+   "args": [
+    "u8"
+   ],
+   "cid": 49,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "EnableExtendedLifeTest",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_extended_life_test",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "factoryTest.enter_factory_mode": {
+   "args": [
+    "u32"
+   ],
+   "cid": 20,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "EnterFactoryMode",
+   "java_args": [
+    "u32"
+   ],
+   "kind": "command",
+   "name": "enter_factory_mode",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "factoryTest.exit_factory_mode": {
+   "args": [],
+   "cid": 21,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "ExitFactoryMode",
+   "java_args": [],
+   "kind": "command",
+   "name": "exit_factory_mode",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "factoryTest.get_chassis_id": {
+   "args": [],
+   "cid": 39,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "GetChassisId",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_chassis_id",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "identifier"
+   ],
+   "toys": {
+    "BB9E": null,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "factoryTest.get_factory_mode_challenge": {
+   "args": [],
+   "cid": 19,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "GetFactoryModeChallenge",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_factory_mode_challenge",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "security_challenge"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "factoryTest.get_factory_mode_status": {
+   "args": [],
+   "cid": 52,
+   "did": 31,
+   "group": "factoryTest",
+   "java": "GetFactoryModeStatus",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_factory_mode_status",
+   "response": [],
+   "response_names": [
+    "factory_status"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "firmware.clear_pending_update_processors": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 38,
+   "did": 29,
+   "group": "firmware",
+   "java": "ClearPendingUpdateProcessors",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "clear_pending_update_processors",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "firmware.get_all_updatable_processors": {
+   "args": [],
+   "cid": 22,
+   "did": 29,
+   "group": "firmware",
+   "java": "GetAllUpdatableProcessors",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_all_updatable_processors",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "firmware.get_current_application_id": {
+   "args": [],
+   "cid": 21,
+   "did": 29,
+   "group": "firmware",
+   "java": "GetCurrentApplicationId",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_current_application_id",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "application_id"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": null
+   }
+  },
+  "firmware.get_pending_update_flags": {
+   "args": [],
+   "cid": 13,
+   "did": 29,
+   "group": "firmware",
+   "java": "GetPendingUpdateFlags",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_pending_update_flags",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "update_flags"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 1,
+    "SpheroMini": null
+   }
+  },
+  "firmware.get_pending_update_for_processors": {
+   "args": [],
+   "cid": 27,
+   "did": 29,
+   "group": "firmware",
+   "java": "GetPendingUpdateForProcessors",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_pending_update_for_processors",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "processor_ids"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "firmware.get_version_for_updatable_processors": {
+   "args": [],
+   "cid": 24,
+   "did": 29,
+   "group": "firmware",
+   "java": "GetVersionForUpdatableProcessors",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_version_for_updatable_processors",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "firmware.reset_with_parameters": {
+   "args": [
+    "u8"
+   ],
+   "cid": 28,
+   "did": 29,
+   "group": "firmware",
+   "java": "ResetWithParameters",
+   "java_args": [
+    "ResetStrategies"
+   ],
+   "kind": "command",
+   "name": "reset_with_parameters",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "firmware.set_pending_update_for_processors": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 26,
+   "did": 29,
+   "group": "firmware",
+   "java": "SetPendingUpdateForProcessors",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_pending_update_for_processors",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "reset_strategy_recommendation"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.assign_compressed_frame_player_frames_to_animation": {
+   "args": [
+    "u8",
+    "u16",
+    "u16[]"
+   ],
+   "cid": 64,
+   "did": 26,
+   "group": "io",
+   "java": "AssignCompressedFramePlayerFramesToAnimation",
+   "java_args": [
+    "u8",
+    "u16",
+    "u16[]"
+   ],
+   "kind": "command",
+   "name": "assign_compressed_frame_player_frames_to_animation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.color_tap_notify": {
+   "cid": 30,
+   "did": 26,
+   "group": "io",
+   "java": "ColorTapNotify",
+   "kind": "notify",
+   "name": "color_tap_notify",
+   "response": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "blue",
+    "color_classification_id",
+    "confidence",
+    "green",
+    "red",
+    "tap_intensity"
+   ]
+  },
+  "io.compressed_frame_player_animation_complete_notify": {
+   "cid": 63,
+   "did": 26,
+   "group": "io",
+   "java": "CompressedFramePlayerAnimationCompleteNotify",
+   "kind": "notify",
+   "name": "compressed_frame_player_animation_complete_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "complete_event"
+   ]
+  },
+  "io.delete_all_compressed_frame_player_animations_and_frames": {
+   "args": [],
+   "cid": 53,
+   "did": 26,
+   "group": "io",
+   "java": "DeleteAllCompressedFramePlayerAnimationsAndFrames",
+   "java_args": [],
+   "kind": "command",
+   "name": "delete_all_compressed_frame_player_animations_and_frames",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.draw_compressed_frame_player_fill": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 62,
+   "did": 26,
+   "group": "io",
+   "java": "DrawCompressedFramePlayerFill",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "draw_compressed_frame_player_fill",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.draw_compressed_frame_player_line": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 61,
+   "did": 26,
+   "group": "io",
+   "java": "DrawCompressedFramePlayerLine",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "draw_compressed_frame_player_line",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.enable_color_tap_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 29,
+   "did": 26,
+   "group": "io",
+   "java": "EnableColorTapNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_color_tap_notify",
+   "response": [],
+   "toys": {
+    "Specdrums": 1
+   }
+  },
+  "io.get_active_color_palette": {
+   "args": [],
+   "cid": 68,
+   "did": 26,
+   "group": "io",
+   "java": "GetActiveColorPalette",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_active_color_palette",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "rgb_index_bytes"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.get_audio_volume": {
+   "args": [],
+   "cid": 9,
+   "did": 26,
+   "group": "io",
+   "java": "GetAudioVolume",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_audio_volume",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "audio_volume"
+   ],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "io.get_color_identification_report": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 70,
+   "did": 26,
+   "group": "io",
+   "java": "GetColorIdentificationReport",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "get_color_identification_report",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "index_confidence_byte"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.get_compressed_frame_player_frame_info_type": {
+   "args": [],
+   "cid": 76,
+   "did": 26,
+   "group": "io",
+   "java": "GetCompressedFramePlayerFrameInfoType",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_compressed_frame_player_frame_info_type",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "frame_info_type"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "io.get_compressed_frame_player_list_of_frames": {
+   "args": [],
+   "cid": 52,
+   "did": 26,
+   "group": "io",
+   "java": "GetCompressedFramePlayerListOfFrames",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_compressed_frame_player_list_of_frames",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "frame_indexes"
+   ],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.load_color_palette": {
+   "args": [
+    "u8"
+   ],
+   "cid": 71,
+   "did": 26,
+   "group": "io",
+   "java": "LoadColorPalette",
+   "java_args": [
+    "SpecdrumsColorPaletteIndicies"
+   ],
+   "kind": "command",
+   "name": "load_color_palette",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.override_compressed_frame_player_animation_global_settings": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 57,
+   "did": 26,
+   "group": "io",
+   "java": "OverrideCompressedFramePlayerAnimationGlobalSettings",
+   "java_args": [
+    "u8",
+    "FadeOverrideOptions"
+   ],
+   "kind": "command",
+   "name": "override_compressed_frame_player_animation_global_settings",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.pause_compressed_frame_player_animation": {
+   "args": [],
+   "cid": 54,
+   "did": 26,
+   "group": "io",
+   "java": "PauseCompressedFramePlayerAnimation",
+   "java_args": [],
+   "kind": "command",
+   "name": "pause_compressed_frame_player_animation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.play_audio_file": {
+   "args": [
+    "u16",
+    "u8"
+   ],
+   "cid": 7,
+   "did": 26,
+   "group": "io",
+   "java": "PlayAudioFile",
+   "java_args": [
+    "u16",
+    "AudioPlaybackModes"
+   ],
+   "kind": "command",
+   "name": "play_audio_file",
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "io.play_compressed_frame_player_animation": {
+   "args": [
+    "u8"
+   ],
+   "cid": 50,
+   "did": 26,
+   "group": "io",
+   "java": "PlayCompressedFramePlayerAnimation",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "play_compressed_frame_player_animation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.play_compressed_frame_player_animation_with_loop_option": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 67,
+   "did": 26,
+   "group": "io",
+   "java": "PlayCompressedFramePlayerAnimationWithLoopOption",
+   "java_args": [
+    "u8",
+    "bool"
+   ],
+   "kind": "command",
+   "name": "play_compressed_frame_player_animation_with_loop_option",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.play_compressed_frame_player_frame": {
+   "args": [
+    "u16"
+   ],
+   "cid": 51,
+   "did": 26,
+   "group": "io",
+   "java": "PlayCompressedFramePlayerFrame",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "play_compressed_frame_player_frame",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.release_led_requests": {
+   "args": [],
+   "cid": 78,
+   "did": 26,
+   "group": "io",
+   "java": "ReleaseLedRequests",
+   "java_args": [],
+   "kind": "command",
+   "name": "release_led_requests",
+   "response": [],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.reset_compressed_frame_player_animation": {
+   "args": [],
+   "cid": 56,
+   "did": 26,
+   "group": "io",
+   "java": "ResetCompressedFramePlayerAnimation",
+   "java_args": [],
+   "kind": "command",
+   "name": "reset_compressed_frame_player_animation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.resume_compressed_frame_player_animation": {
+   "args": [],
+   "cid": 55,
+   "did": 26,
+   "group": "io",
+   "java": "ResumeCompressedFramePlayerAnimation",
+   "java_args": [],
+   "kind": "command",
+   "name": "resume_compressed_frame_player_animation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.save_color_palette": {
+   "args": [
+    "u8"
+   ],
+   "cid": 72,
+   "did": 26,
+   "group": "io",
+   "java": "SaveColorPalette",
+   "java_args": [
+    "SpecdrumsColorPaletteIndicies"
+   ],
+   "kind": "command",
+   "name": "save_color_palette",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.save_compressed_frame_player16_bit_frame": {
+   "args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "cid": 77,
+   "did": 26,
+   "group": "io",
+   "java": "SaveCompressedFramePlayer16BitFrame",
+   "java_args": [
+    "u16",
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "kind": "command",
+   "name": "save_compressed_frame_player16_bit_frame",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "frame_index"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "io.save_compressed_frame_player64_bit_frame": {
+   "args": [
+    "u16",
+    "u64",
+    "u64",
+    "u64",
+    "u64"
+   ],
+   "cid": 48,
+   "did": 26,
+   "group": "io",
+   "java": "SaveCompressedFramePlayer64BitFrame",
+   "java_args": [
+    "u16",
+    "u32",
+    "u32",
+    "u32",
+    "u32"
+   ],
+   "kind": "command",
+   "name": "save_compressed_frame_player64_bit_frame",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.save_compressed_frame_player_animation": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8[]",
+    "u16",
+    "u16[]"
+   ],
+   "cid": 49,
+   "did": 26,
+   "group": "io",
+   "java": "SaveCompressedFramePlayerAnimation",
+   "java_args": [
+    "u8",
+    "u8",
+    "bool",
+    "u8",
+    "u8[]",
+    "u16",
+    "u16[]"
+   ],
+   "kind": "command",
+   "name": "save_compressed_frame_player_animation",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "animation_index"
+   ],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.save_compressed_frame_player_animation_without_frames": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8[]",
+    "u16"
+   ],
+   "cid": 65,
+   "did": 26,
+   "group": "io",
+   "java": "SaveCompressedFramePlayerAnimationWithoutFrames",
+   "java_args": [
+    "u8",
+    "u8",
+    "bool",
+    "u8",
+    "u8[]",
+    "u16"
+   ],
+   "kind": "command",
+   "name": "save_compressed_frame_player_animation_without_frames",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "saved_animations"
+   ],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.set_active_color_palette": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 69,
+   "did": 26,
+   "group": "io",
+   "java": "SetActiveColorPalette",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_active_color_palette",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "io.set_all_leds_with16_bit_mask": {
+   "args": [
+    "u16",
+    "u8[]"
+   ],
+   "cid": 14,
+   "did": 26,
+   "group": "io",
+   "java": "SetAllLedsWith16BitMask",
+   "java_args": [
+    "u16",
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_all_leds_with16_bit_mask",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroMini": null
+   }
+  },
+  "io.set_all_leds_with32_bit_mask": {
+   "args": [
+    "u32",
+    "u8[]"
+   ],
+   "cid": 26,
+   "did": 26,
+   "group": "io",
+   "java": "SetAllLedsWith32BitMask",
+   "java_args": [
+    "u32",
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_all_leds_with32_bit_mask",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "io.set_all_leds_with8_bit_mask": {
+   "args": [
+    "u8",
+    "u8[]"
+   ],
+   "cid": 28,
+   "did": 26,
+   "group": "io",
+   "java": "SetAllLedsWith8BitMask",
+   "java_args": [
+    "u8",
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_all_leds_with8_bit_mask",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1
+   }
+  },
+  "io.set_audio_volume": {
+   "args": [
+    "u8"
+   ],
+   "cid": 8,
+   "did": 26,
+   "group": "io",
+   "java": "SetAudioVolume",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_audio_volume",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "io.set_compressed_frame_player": {
+   "args": [
+    "u8[]"
+   ],
+   "cid": 46,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayer",
+   "java_args": [
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.set_compressed_frame_player_frame_rotation": {
+   "args": [
+    "u8"
+   ],
+   "cid": 58,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerFrameRotation",
+   "java_args": [
+    "FrameRotationOptions"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player_frame_rotation",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.set_compressed_frame_player_one_color": {
+   "args": [
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 47,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerOneColor",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player_one_color",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "io.set_compressed_frame_player_pixel": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 45,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerPixel",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player_pixel",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.set_compressed_frame_player_single_character": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 66,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerSingleCharacter",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player_single_character",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.set_compressed_frame_player_text_scrolling": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "str"
+   ],
+   "cid": 59,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerTextScrolling",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "bool",
+    "str"
+   ],
+   "kind": "command",
+   "name": "set_compressed_frame_player_text_scrolling",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "io.set_compressed_frame_player_text_scrolling_notify": {
+   "cid": 60,
+   "did": 26,
+   "group": "io",
+   "java": "SetCompressedFramePlayerTextScrollingNotify",
+   "kind": "notify",
+   "name": "set_compressed_frame_player_text_scrolling_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "text_scrolling_reason"
+   ]
+  },
+  "io.set_led": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 4,
+   "did": 26,
+   "group": "io",
+   "java": "SetLed",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_led",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 1
+   }
+  },
+  "io.start_idle_led_animation": {
+   "args": [],
+   "cid": 25,
+   "did": 26,
+   "group": "io",
+   "java": "StartIdleLedAnimation",
+   "java_args": [],
+   "kind": "command",
+   "name": "start_idle_led_animation",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroMini": null
+   }
+  },
+  "io.stop_all_audio": {
+   "args": [],
+   "cid": 10,
+   "did": 26,
+   "group": "io",
+   "java": "StopAllAudio",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_all_audio",
+   "response": [],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "power.battery_state_changed_notify": {
+   "cid": 6,
+   "did": 19,
+   "group": "power",
+   "java": "BatteryStateChangedNotify",
+   "kind": "notify",
+   "name": "battery_state_changed_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "power_state"
+   ]
+  },
+  "power.battery_voltage_state_change_notify": {
+   "cid": 28,
+   "did": 19,
+   "group": "power",
+   "java": "BatteryVoltageStateChangeNotify",
+   "kind": "notify",
+   "name": "battery_voltage_state_change_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "state"
+   ]
+  },
+  "power.charger_state_changed_notify": {
+   "cid": 33,
+   "did": 19,
+   "group": "power",
+   "java": "ChargerStateChangedNotify",
+   "kind": "notify",
+   "name": "charger_state_changed_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "charger_state"
+   ]
+  },
+  "power.did_sleep_notify": {
+   "cid": 26,
+   "did": 19,
+   "group": "power",
+   "java": "DidSleepNotify",
+   "kind": "notify",
+   "name": "did_sleep_notify",
+   "response": []
+  },
+  "power.efuse_fault_occurred_notify": {
+   "cid": 41,
+   "did": 19,
+   "group": "power",
+   "java": "EfuseFaultOccurredNotify",
+   "kind": "notify",
+   "name": "efuse_fault_occurred_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "efuse_id"
+   ]
+  },
+  "power.enable_battery_state_changed_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 5,
+   "did": 19,
+   "group": "power",
+   "java": "EnableBatteryStateChangedNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_battery_state_changed_notify",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroMini": null
+   }
+  },
+  "power.enable_battery_voltage_state_change_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 27,
+   "did": 19,
+   "group": "power",
+   "java": "EnableBatteryVoltageStateChangeNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_battery_voltage_state_change_notify",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "power.enable_charger_state_changed_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 32,
+   "did": 19,
+   "group": "power",
+   "java": "EnableChargerStateChangedNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_charger_state_changed_notify",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1
+   }
+  },
+  "power.enable_efuse": {
+   "args": [
+    "u8"
+   ],
+   "cid": 42,
+   "did": 19,
+   "group": "power",
+   "java": "EnableEfuse",
+   "java_args": [
+    "EfuseIds"
+   ],
+   "kind": "command",
+   "name": "enable_efuse",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "power.enter_deep_sleep": {
+   "args": [
+    "u8"
+   ],
+   "cid": 0,
+   "did": 19,
+   "group": "power",
+   "java": "EnterDeepSleep",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "enter_deep_sleep",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "power.force_battery_refresh": {
+   "args": [],
+   "cid": 12,
+   "did": 19,
+   "group": "power",
+   "java": "ForceBatteryRefresh",
+   "java_args": [],
+   "kind": "command",
+   "name": "force_battery_refresh",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_battery_adc_reading": {
+   "args": [],
+   "cid": 34,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryAdcReading",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_adc_reading",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "adc_reading"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1
+   }
+  },
+  "power.get_battery_calibration_slope_and_intercept": {
+   "args": [],
+   "cid": 36,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryCalibrationSlopeAndIntercept",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_calibration_slope_and_intercept",
+   "response": [
+    "f32",
+    "f32"
+   ],
+   "response_names": [
+    "has_battery_been_calibrated",
+    "voltage_offset",
+    "volts_per_adc_bit"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1
+   }
+  },
+  "power.get_battery_percentage": {
+   "args": [],
+   "cid": 16,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryPercentage",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_percentage",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "percentage"
+   ],
+   "toys": {
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_battery_state": {
+   "args": [],
+   "cid": 4,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_state",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "state"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroMini": null
+   }
+  },
+  "power.get_battery_voltage": {
+   "args": [],
+   "cid": 3,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryVoltage",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_voltage",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "voltage"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 1,
+    "SpheroMini": null
+   }
+  },
+  "power.get_battery_voltage_in_volts": {
+   "args": [
+    "u8"
+   ],
+   "cid": 37,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryVoltageInVolts",
+   "java_args": [
+    "BatteryVoltageReadingTypes"
+   ],
+   "kind": "command",
+   "name": "get_battery_voltage_in_volts",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "voltage"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_battery_voltage_state": {
+   "args": [],
+   "cid": 23,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryVoltageState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_voltage_state",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "state"
+   ],
+   "toys": {
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_battery_voltage_state_thresholds": {
+   "args": [],
+   "cid": 38,
+   "did": 19,
+   "group": "power",
+   "java": "GetBatteryVoltageStateThresholds",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_battery_voltage_state_thresholds",
+   "response": [
+    "f32",
+    "f32",
+    "f32"
+   ],
+   "response_names": [
+    "critical_threshold",
+    "hysteresis",
+    "low_threshold"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_charger_state": {
+   "args": [],
+   "cid": 31,
+   "did": 19,
+   "group": "power",
+   "java": "GetChargerState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_charger_state",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "charger_state"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1
+   }
+  },
+  "power.get_current_sense_amplifier_current": {
+   "args": [
+    "u8"
+   ],
+   "cid": 39,
+   "did": 19,
+   "group": "power",
+   "java": "GetCurrentSenseAmplifierCurrent",
+   "java_args": [
+    "AmplifierIds"
+   ],
+   "kind": "command",
+   "name": "get_current_sense_amplifier_current",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "amplifier_current"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "power.get_efuse_fault_status": {
+   "args": [
+    "u8"
+   ],
+   "cid": 40,
+   "did": 19,
+   "group": "power",
+   "java": "GetEfuseFaultStatus",
+   "java_args": [
+    "EfuseIds"
+   ],
+   "kind": "command",
+   "name": "get_efuse_fault_status",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "is_fault_present"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "power.set_battery_calibration_slope_and_intercept": {
+   "args": [
+    "f32",
+    "f32"
+   ],
+   "cid": 35,
+   "did": 19,
+   "group": "power",
+   "java": "SetBatteryCalibrationSlopeAndIntercept",
+   "java_args": [
+    "f32",
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_battery_calibration_slope_and_intercept",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1
+   }
+  },
+  "power.sleep": {
+   "args": [],
+   "cid": 1,
+   "did": 19,
+   "group": "power",
+   "java": "Sleep",
+   "java_args": [],
+   "kind": "command",
+   "name": "sleep",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "power.wake": {
+   "args": [],
+   "cid": 13,
+   "did": 19,
+   "group": "power",
+   "java": "Wake",
+   "java_args": [],
+   "kind": "command",
+   "name": "wake",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "power.will_sleep_notify": {
+   "cid": 25,
+   "did": 19,
+   "group": "power",
+   "java": "WillSleepNotify",
+   "kind": "notify",
+   "name": "will_sleep_notify",
+   "response": []
+  },
+  "sensor.accelerometer_activity_notify": {
+   "cid": 26,
+   "did": 24,
+   "group": "sensor",
+   "java": "AccelerometerActivityNotify",
+   "kind": "notify",
+   "name": "accelerometer_activity_notify",
+   "response": []
+  },
+  "sensor.clear_streaming_service": {
+   "args": [],
+   "cid": 60,
+   "did": 24,
+   "group": "sensor",
+   "java": "ClearStreamingService",
+   "java_args": [],
+   "kind": "command",
+   "name": "clear_streaming_service",
+   "response": [],
+   "toys": {
+    "SpheroRVR": null
+   }
+  },
+  "sensor.collision_detected_notify": {
+   "cid": 18,
+   "did": 24,
+   "group": "sensor",
+   "java": "CollisionDetectedNotify",
+   "kind": "notify",
+   "name": "collision_detected_notify",
+   "response": [
+    "u16",
+    "u16",
+    "u16",
+    "u8",
+    "u16",
+    "u16",
+    "u8",
+    "u32"
+   ],
+   "response_names": [
+    "acceleration_x",
+    "acceleration_y",
+    "acceleration_z",
+    "power_x",
+    "power_y",
+    "speed",
+    "time",
+    "x_axis",
+    "y_axis"
+   ]
+  },
+  "sensor.color_detection_notify": {
+   "cid": 54,
+   "did": 24,
+   "group": "sensor",
+   "java": "ColorDetectionNotify",
+   "kind": "notify",
+   "name": "color_detection_notify",
+   "response": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "blue",
+    "color_classification_id",
+    "confidence",
+    "green",
+    "red"
+   ]
+  },
+  "sensor.configure_collision_detection": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 17,
+   "did": 24,
+   "group": "sensor",
+   "java": "ConfigureCollisionDetection",
+   "java_args": [
+    "CollisionDetectionMethods",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "configure_collision_detection",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "sensor.configure_sensitivity_based_collision_detection": {
+   "args": [
+    "u8",
+    "u8",
+    "u16"
+   ],
+   "cid": 71,
+   "did": 24,
+   "group": "sensor",
+   "java": "ConfigureSensitivityBasedCollisionDetection",
+   "java_args": [
+    "SensitivityBasedCollisionDetectionMethods",
+    "SensitivityLevels",
+    "u16"
+   ],
+   "kind": "command",
+   "name": "configure_sensitivity_based_collision_detection",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.configure_streaming_service": {
+   "args": [
+    "u8",
+    "u8[]"
+   ],
+   "cid": 57,
+   "did": 24,
+   "group": "sensor",
+   "java": "ConfigureStreamingService",
+   "java_args": [
+    "u8",
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "configure_streaming_service",
+   "response": [],
+   "toys": {
+    "SpheroRVR": null
+   }
+  },
+  "sensor.enable_accelerometer_activity_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 25,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableAccelerometerActivityNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_accelerometer_activity_notify",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "sensor.enable_collision_detected_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 20,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableCollisionDetectedNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_collision_detected_notify",
+   "response": [],
+   "toys": {
+    "SpheroMini": null
+   }
+  },
+  "sensor.enable_color_detection": {
+   "args": [
+    "u8"
+   ],
+   "cid": 56,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableColorDetection",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_color_detection",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "sensor.enable_color_detection_notify": {
+   "args": [
+    "u8",
+    "u16",
+    "u8"
+   ],
+   "cid": 53,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableColorDetectionNotify",
+   "java_args": [
+    "bool",
+    "u16",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "enable_color_detection_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "sensor.enable_gyro_activity_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 28,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableGyroActivityNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_gyro_activity_notify",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "sensor.enable_gyro_max_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 15,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableGyroMaxNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_gyro_max_notify",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.enable_motor_current_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 65,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableMotorCurrentNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_motor_current_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.enable_motor_thermal_protection_status_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 76,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableMotorThermalProtectionStatusNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_motor_thermal_protection_status_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.enable_robot_infrared_message_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 62,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableRobotInfraredMessageNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_robot_infrared_message_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.enable_sensitivity_based_collision_detection_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 72,
+   "did": 24,
+   "group": "sensor",
+   "java": "EnableSensitivityBasedCollisionDetectionNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_sensitivity_based_collision_detection_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.get_ambient_light_sensor_value": {
+   "args": [],
+   "cid": 48,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetAmbientLightSensorValue",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_ambient_light_sensor_value",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "ambient_light_value"
+   ],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 1
+   }
+  },
+  "sensor.get_bot_to_bot_infrared_readings": {
+   "args": [],
+   "cid": 34,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetBotToBotInfraredReadings",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_bot_to_bot_infrared_readings",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "back_left",
+    "back_right",
+    "front_left",
+    "front_right"
+   ],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.get_current_detected_color_reading": {
+   "args": [],
+   "cid": 55,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetCurrentDetectedColorReading",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_current_detected_color_reading",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "sensor.get_extended_sensor_streaming_mask": {
+   "args": [],
+   "cid": 13,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetExtendedSensorStreamingMask",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_extended_sensor_streaming_mask",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "data_mask"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "sensor.get_motor_temperature": {
+   "args": [
+    "u8"
+   ],
+   "cid": 66,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetMotorTemperature",
+   "java_args": [
+    "MotorIndexes"
+   ],
+   "kind": "command",
+   "name": "get_motor_temperature",
+   "response": [
+    "f32",
+    "f32"
+   ],
+   "response_names": [
+    "case_temperature",
+    "winding_coil_temperature"
+   ],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.get_motor_thermal_protection_status": {
+   "args": [],
+   "cid": 75,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetMotorThermalProtectionStatus",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_motor_thermal_protection_status",
+   "response": [
+    "f32",
+    "u8",
+    "f32",
+    "u8"
+   ],
+   "response_names": [
+    "left_motor_status",
+    "left_motor_temperature",
+    "right_motor_status",
+    "right_motor_temperature"
+   ],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.get_rgbc_sensor_values": {
+   "args": [],
+   "cid": 35,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetRgbcSensorValues",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_rgbc_sensor_values",
+   "response": [
+    "u16",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "blue_channel_value",
+    "clear_channel_value",
+    "green_channel_value",
+    "red_channel_value"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "sensor.get_sensor_streaming_mask": {
+   "args": [],
+   "cid": 1,
+   "did": 24,
+   "group": "sensor",
+   "java": "GetSensorStreamingMask",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_sensor_streaming_mask",
+   "response": [
+    "u16",
+    "u8",
+    "u32"
+   ],
+   "response_names": [
+    "data_mask",
+    "interval",
+    "packet_count"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "sensor.gyro_activity_notify": {
+   "cid": 29,
+   "did": 24,
+   "group": "sensor",
+   "java": "GyroActivityNotify",
+   "kind": "notify",
+   "name": "gyro_activity_notify",
+   "response": []
+  },
+  "sensor.gyro_max_notify": {
+   "cid": 16,
+   "did": 24,
+   "group": "sensor",
+   "java": "GyroMaxNotify",
+   "kind": "notify",
+   "name": "gyro_max_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "flags"
+   ]
+  },
+  "sensor.listen_for_robot_to_robot_infrared_message": {
+   "args": [
+    "u8",
+    "u32"
+   ],
+   "cid": 43,
+   "did": 24,
+   "group": "sensor",
+   "java": "ListenForRobotToRobotInfraredMessage",
+   "java_args": [
+    "u8",
+    "u32"
+   ],
+   "kind": "command",
+   "name": "listen_for_robot_to_robot_infrared_message",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "sensor.magnetometer_calibrate_to_north": {
+   "args": [],
+   "cid": 37,
+   "did": 24,
+   "group": "sensor",
+   "java": "MagnetometerCalibrateToNorth",
+   "java_args": [],
+   "kind": "command",
+   "name": "magnetometer_calibrate_to_north",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.magnetometer_north_yaw_notify": {
+   "cid": 38,
+   "did": 24,
+   "group": "sensor",
+   "java": "MagnetometerNorthYawNotify",
+   "kind": "notify",
+   "name": "magnetometer_north_yaw_notify",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "yaw_direction"
+   ]
+  },
+  "sensor.motor_current_notify": {
+   "cid": 64,
+   "did": 24,
+   "group": "sensor",
+   "java": "MotorCurrentNotify",
+   "kind": "notify",
+   "name": "motor_current_notify",
+   "response": [
+    "f32",
+    "f32",
+    "u32"
+   ],
+   "response_names": [
+    "left_motor_current",
+    "right_motor_current",
+    "up_time"
+   ]
+  },
+  "sensor.motor_thermal_protection_status_notify": {
+   "cid": 77,
+   "did": 24,
+   "group": "sensor",
+   "java": "MotorThermalProtectionStatusNotify",
+   "kind": "notify",
+   "name": "motor_thermal_protection_status_notify",
+   "response": [
+    "f32",
+    "u8",
+    "f32",
+    "u8"
+   ],
+   "response_names": [
+    "left_motor_status",
+    "left_motor_temperature",
+    "right_motor_status",
+    "right_motor_temperature"
+   ]
+  },
+  "sensor.reset_locator_x_and_y": {
+   "args": [],
+   "cid": 19,
+   "did": 24,
+   "group": "sensor",
+   "java": "ResetLocatorXAndY",
+   "java_args": [],
+   "kind": "command",
+   "name": "reset_locator_x_and_y",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.robot_to_robot_infrared_message_received_notify": {
+   "cid": 44,
+   "did": 24,
+   "group": "sensor",
+   "java": "RobotToRobotInfraredMessageReceivedNotify",
+   "kind": "notify",
+   "name": "robot_to_robot_infrared_message_received_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "infrared_code"
+   ]
+  },
+  "sensor.send_infrared_message": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 63,
+   "did": 24,
+   "group": "sensor",
+   "java": "SendInfraredMessage",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "send_infrared_message",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.send_robot_to_robot_infrared_message": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 42,
+   "did": 24,
+   "group": "sensor",
+   "java": "SendRobotToRobotInfraredMessage",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "send_robot_to_robot_infrared_message",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2
+   }
+  },
+  "sensor.sensitivity_based_collision_detected_notify": {
+   "cid": 73,
+   "did": 24,
+   "group": "sensor",
+   "java": "SensitivityBasedCollisionDetectedNotify",
+   "kind": "notify",
+   "name": "sensitivity_based_collision_detected_notify",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "time"
+   ]
+  },
+  "sensor.sensor_streaming_data_notify": {
+   "cid": 2,
+   "did": 24,
+   "group": "sensor",
+   "java": "SensorStreamingDataNotify",
+   "kind": "notify",
+   "name": "sensor_streaming_data_notify",
+   "response": [
+    "f32"
+   ],
+   "response_names": [
+    "sensor_data"
+   ]
+  },
+  "sensor.set_accelerometer_activity_threshold": {
+   "args": [
+    "f32"
+   ],
+   "cid": 24,
+   "did": 24,
+   "group": "sensor",
+   "java": "SetAccelerometerActivityThreshold",
+   "java_args": [
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_accelerometer_activity_threshold",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "sensor.set_extended_sensor_streaming_mask": {
+   "args": [
+    "u32"
+   ],
+   "cid": 12,
+   "did": 24,
+   "group": "sensor",
+   "java": "SetExtendedSensorStreamingMask",
+   "java_args": [
+    "u32"
+   ],
+   "kind": "command",
+   "name": "set_extended_sensor_streaming_mask",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "sensor.set_gyro_activity_threshold": {
+   "args": [
+    "f32"
+   ],
+   "cid": 27,
+   "did": 24,
+   "group": "sensor",
+   "java": "SetGyroActivityThreshold",
+   "java_args": [
+    "f32"
+   ],
+   "kind": "command",
+   "name": "set_gyro_activity_threshold",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "sensor.set_locator_flags": {
+   "args": [
+    "u8"
+   ],
+   "cid": 23,
+   "did": 24,
+   "group": "sensor",
+   "java": "SetLocatorFlags",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_locator_flags",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.set_sensor_streaming_mask": {
+   "args": [
+    "u16",
+    "u8",
+    "u32"
+   ],
+   "cid": 0,
+   "did": 24,
+   "group": "sensor",
+   "java": "SetSensorStreamingMask",
+   "java_args": [
+    "u16",
+    "u8",
+    "u32"
+   ],
+   "kind": "command",
+   "name": "set_sensor_streaming_mask",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroBolt": 2,
+    "SpheroMini": null
+   }
+  },
+  "sensor.start_robot_to_robot_infrared_broadcasting": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 39,
+   "did": 24,
+   "group": "sensor",
+   "java": "StartRobotToRobotInfraredBroadcasting",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "start_robot_to_robot_infrared_broadcasting",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.start_robot_to_robot_infrared_evading": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 51,
+   "did": 24,
+   "group": "sensor",
+   "java": "StartRobotToRobotInfraredEvading",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "start_robot_to_robot_infrared_evading",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.start_robot_to_robot_infrared_following": {
+   "args": [
+    "u8",
+    "u8"
+   ],
+   "cid": 40,
+   "did": 24,
+   "group": "sensor",
+   "java": "StartRobotToRobotInfraredFollowing",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "start_robot_to_robot_infrared_following",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.start_streaming_service": {
+   "args": [
+    "u16"
+   ],
+   "cid": 58,
+   "did": 24,
+   "group": "sensor",
+   "java": "StartStreamingService",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "start_streaming_service",
+   "response": [],
+   "toys": {
+    "SpheroRVR": null
+   }
+  },
+  "sensor.stop_robot_to_robot_infrared_broadcasting": {
+   "args": [],
+   "cid": 41,
+   "did": 24,
+   "group": "sensor",
+   "java": "StopRobotToRobotInfraredBroadcasting",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_robot_to_robot_infrared_broadcasting",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.stop_robot_to_robot_infrared_evading": {
+   "args": [],
+   "cid": 52,
+   "did": 24,
+   "group": "sensor",
+   "java": "StopRobotToRobotInfraredEvading",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_robot_to_robot_infrared_evading",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.stop_robot_to_robot_infrared_following": {
+   "args": [],
+   "cid": 50,
+   "did": 24,
+   "group": "sensor",
+   "java": "StopRobotToRobotInfraredFollowing",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_robot_to_robot_infrared_following",
+   "response": [],
+   "toys": {
+    "SpheroBolt": 2,
+    "SpheroRVR": 2
+   }
+  },
+  "sensor.stop_streaming_service": {
+   "args": [],
+   "cid": 59,
+   "did": 24,
+   "group": "sensor",
+   "java": "StopStreamingService",
+   "java_args": [],
+   "kind": "command",
+   "name": "stop_streaming_service",
+   "response": [],
+   "toys": {
+    "SpheroRVR": null
+   }
+  },
+  "sensor.streaming_service_data_notify": {
+   "cid": 61,
+   "did": 24,
+   "group": "sensor",
+   "java": "StreamingServiceDataNotify",
+   "kind": "notify",
+   "name": "streaming_service_data_notify",
+   "response": [
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "sensor_data",
+    "token"
+   ]
+  },
+  "sphero.boost": {
+   "args": [
+    "u8",
+    "u16"
+   ],
+   "cid": 49,
+   "did": 2,
+   "group": "sphero",
+   "java": "Boost",
+   "java_args": [
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "boost",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.configure_collision_detection": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 18,
+   "did": 2,
+   "group": "sphero",
+   "java": "ConfigureCollisionDetection",
+   "java_args": [
+    "CollisionDetectionMethods",
+    "u8",
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "configure_collision_detection",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.configure_locator": {
+   "args": [
+    "u8",
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "cid": 19,
+   "did": 2,
+   "group": "sphero",
+   "java": "ConfigureLocator",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "configure_locator",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.get_chassis_id": {
+   "args": [],
+   "cid": 7,
+   "did": 2,
+   "group": "sphero",
+   "java": "GetChassisId",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_chassis_id",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "identifier"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.get_persistent_options": {
+   "args": [],
+   "cid": 54,
+   "did": 2,
+   "group": "sphero",
+   "java": "GetPersistentOptions",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_persistent_options",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "disable_self_level_in_charger",
+    "disable_sleep_in_charger",
+    "enable_full_speed",
+    "enable_gyro_max_notify",
+    "enable_motion_timeout",
+    "enable_tail_light_always_on",
+    "enable_vector_drive"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.get_sku": {
+   "args": [],
+   "cid": 58,
+   "did": 2,
+   "group": "sphero",
+   "java": "GetSku",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_sku",
+   "response": [
+    "u8",
+    "str_rev"
+   ],
+   "response_names": [
+    "sku"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null
+   }
+  },
+  "sphero.get_temperature": {
+   "args": [],
+   "cid": 22,
+   "did": 2,
+   "group": "sphero",
+   "java": "GetTemperature",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_temperature",
+   "response": [
+    "u8",
+    "bytesToFixedPoint16BitFloat"
+   ],
+   "response_names": [
+    "temperature"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.get_temporary_options": {
+   "args": [],
+   "cid": 56,
+   "did": 2,
+   "group": "sphero",
+   "java": "GetTemporaryOptions",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_temporary_options",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "disable_self_level_in_charger",
+    "disable_sleep_in_charger",
+    "enable_full_speed",
+    "enable_gyro_max_notify",
+    "enable_motion_timeout",
+    "enable_tail_light_always_on",
+    "enable_vector_drive"
+   ],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.roll": {
+   "args": [
+    "u8",
+    "u16",
+    "u8",
+    "u8"
+   ],
+   "cid": 48,
+   "did": 2,
+   "group": "sphero",
+   "java": "Roll",
+   "java_args": [
+    "u8",
+    "u8",
+    "RollModes",
+    "ReverseFlags"
+   ],
+   "kind": "command",
+   "name": "roll",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.self_level": {
+   "args": [
+    "bits8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 9,
+   "did": 2,
+   "group": "sphero",
+   "java": "SelfLevel",
+   "java_args": [
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "self_level",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_back_led_brightness": {
+   "args": [
+    "u8"
+   ],
+   "cid": 33,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetBackLedBrightness",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_back_led_brightness",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_data_streaming": {
+   "args": [
+    "u16",
+    "u16",
+    "u32",
+    "u8",
+    "u32"
+   ],
+   "cid": 17,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetDataStreaming",
+   "java_args": [
+    "u16",
+    "u16",
+    "u32",
+    "u8",
+    "u32"
+   ],
+   "kind": "command",
+   "name": "set_data_streaming",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_heading": {
+   "args": [
+    "u16"
+   ],
+   "cid": 1,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetHeading",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "set_heading",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_main_led": {
+   "args": [
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 32,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetMainLed",
+   "java_args": [
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_main_led",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_motion_timeout": {
+   "args": [
+    "u16"
+   ],
+   "cid": 52,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetMotionTimeout",
+   "java_args": [
+    "u16"
+   ],
+   "kind": "command",
+   "name": "set_motion_timeout",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_persistent_options": {
+   "args": [
+    "bits32"
+   ],
+   "cid": 53,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetPersistentOptions",
+   "java_args": [
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool"
+   ],
+   "kind": "command",
+   "name": "set_persistent_options",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_raw_motors": {
+   "args": [
+    "u8",
+    "u8",
+    "u8",
+    "u8"
+   ],
+   "cid": 51,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetRawMotors",
+   "java_args": [
+    "RawMotorModes",
+    "u8",
+    "RawMotorModes",
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_raw_motors",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_rotation_rate": {
+   "args": [
+    "u8"
+   ],
+   "cid": 3,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetRotationRate",
+   "java_args": [
+    "u8"
+   ],
+   "kind": "command",
+   "name": "set_rotation_rate",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_stabilization": {
+   "args": [
+    "u8"
+   ],
+   "cid": 2,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetStabilization",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "set_stabilization",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "sphero.set_temporary_options": {
+   "args": [
+    "bits32"
+   ],
+   "cid": 55,
+   "did": 2,
+   "group": "sphero",
+   "java": "SetTemporaryOptions",
+   "java_args": [
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool",
+    "bool"
+   ],
+   "kind": "command",
+   "name": "set_temporary_options",
+   "response": [],
+   "toys": {
+    "BB8": null,
+    "Ollie": null,
+    "SPRKPlus": null,
+    "Sphero": null
+   }
+  },
+  "systemInfo.clear_event_log": {
+   "args": [],
+   "cid": 60,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "ClearEventLog",
+   "java_args": [],
+   "kind": "command",
+   "name": "clear_event_log",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.clear_sos_message": {
+   "args": [],
+   "cid": 68,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "ClearSosMessage",
+   "java_args": [],
+   "kind": "command",
+   "name": "clear_sos_message",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.enable_sos_message_notify": {
+   "args": [
+    "u8"
+   ],
+   "cid": 61,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "EnableSosMessageNotify",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_sos_message_notify",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.erase_config_block": {
+   "args": [
+    "u32"
+   ],
+   "cid": 46,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "EraseConfigBlock",
+   "java_args": [
+    "u32"
+   ],
+   "kind": "command",
+   "name": "erase_config_block",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_board_revision": {
+   "args": [],
+   "cid": 3,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetBoardRevision",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_board_revision",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "revision"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_boot_reason": {
+   "args": [],
+   "cid": 32,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetBootReason",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_boot_reason",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "boot_reason"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_bootloader_version": {
+   "args": [],
+   "cid": 1,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetBootloaderVersion",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_bootloader_version",
+   "response": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "major",
+    "minor",
+    "revision"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_config_block": {
+   "args": [],
+   "cid": 44,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetConfigBlock",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_config_block",
+   "response": [
+    "u32",
+    "u32",
+    "u8"
+   ],
+   "response_names": [
+    "application_data",
+    "config_block_version",
+    "meta_data_version"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_core_up_time_in_milliseconds": {
+   "args": [],
+   "cid": 57,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetCoreUpTimeInMilliseconds",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_core_up_time_in_milliseconds",
+   "response": [
+    "u32"
+   ],
+   "response_names": [
+    "up_time"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_event_log_data": {
+   "args": [
+    "u32",
+    "u32"
+   ],
+   "cid": 59,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetEventLogData",
+   "java_args": [
+    "u32",
+    "u32"
+   ],
+   "kind": "command",
+   "name": "get_event_log_data",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "log_data"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_event_log_status": {
+   "args": [],
+   "cid": 58,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetEventLogStatus",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_event_log_status",
+   "response": [
+    "u32",
+    "u32",
+    "u32"
+   ],
+   "response_names": [
+    "log_capacity",
+    "number_of_bytes_used",
+    "number_of_events_in_log"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_last_error_info": {
+   "args": [],
+   "cid": 33,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetLastErrorInfo",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_last_error_info",
+   "response": [
+    "u8",
+    "u16",
+    "u8"
+   ],
+   "response_names": [
+    "data",
+    "file_name",
+    "line_number"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_mac_address": {
+   "args": [],
+   "cid": 6,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetMacAddress",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_mac_address",
+   "response": [],
+   "response_names": [
+    "mac_address"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_main_app_version": {
+   "args": [],
+   "cid": 0,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetMainAppVersion",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_main_app_version",
+   "response": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "major",
+    "minor",
+    "revision"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_manufacturing_date": {
+   "args": [],
+   "cid": 51,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetManufacturingDate",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_manufacturing_date",
+   "response": [
+    "u16",
+    "u8",
+    "u8"
+   ],
+   "response_names": [
+    "day",
+    "month",
+    "year"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_model_number": {
+   "args": [],
+   "cid": 18,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetModelNumber",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_model_number",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "model"
+   ],
+   "toys": {
+    "SpheroMini": null
+   }
+  },
+  "systemInfo.get_processor_name": {
+   "args": [],
+   "cid": 31,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetProcessorName",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_processor_name",
+   "response": [],
+   "response_names": [
+    "name"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_secondary_main_app_version": {
+   "args": [],
+   "cid": 23,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSecondaryMainAppVersion",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_secondary_main_app_version",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "systemInfo.get_secondary_main_app_version_notify": {
+   "cid": 24,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSecondaryMainAppVersionNotify",
+   "kind": "notify",
+   "name": "get_secondary_main_app_version_notify",
+   "response": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "major",
+    "minor",
+    "revision"
+   ]
+  },
+  "systemInfo.get_secondary_mcu_bootloader_version": {
+   "args": [],
+   "cid": 36,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSecondaryMcuBootloaderVersion",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_secondary_mcu_bootloader_version",
+   "response": [],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null
+   }
+  },
+  "systemInfo.get_secondary_mcu_bootloader_version_notify": {
+   "cid": 37,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSecondaryMcuBootloaderVersionNotify",
+   "kind": "notify",
+   "name": "get_secondary_mcu_bootloader_version_notify",
+   "response": [
+    "u16",
+    "u16",
+    "u16"
+   ],
+   "response_names": [
+    "major",
+    "minor",
+    "revision"
+   ]
+  },
+  "systemInfo.get_sku": {
+   "args": [],
+   "cid": 56,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSku",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_sku",
+   "response": [],
+   "response_names": [
+    "sku"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_sos_message": {
+   "args": [],
+   "cid": 63,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSosMessage",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_sos_message",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "sos_message"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_stats_id": {
+   "args": [],
+   "cid": 19,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetStatsId",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_stats_id",
+   "response": [
+    "u16"
+   ],
+   "response_names": [
+    "stats_id"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "Specdrums": 1,
+    "SpheroBolt": 1,
+    "SpheroHugo": 1,
+    "SpheroMini": null,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.get_swd_locking_status": {
+   "args": [],
+   "cid": 48,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetSwdLockingStatus",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_swd_locking_status",
+   "response": [],
+   "response_names": [
+    "is_locked"
+   ],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroRVR": null
+   }
+  },
+  "systemInfo.get_three_character_sku": {
+   "args": [],
+   "cid": 40,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "GetThreeCharacterSku",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_three_character_sku",
+   "response": [],
+   "response_names": [
+    "sku"
+   ],
+   "toys": {
+    "BB9E": null,
+    "R2D2": null,
+    "R2Q5": null,
+    "SpheroMini": null
+   }
+  },
+  "systemInfo.set_config_block": {
+   "args": [
+    "u32",
+    "u32",
+    "u8[]"
+   ],
+   "cid": 45,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "SetConfigBlock",
+   "java_args": [
+    "u32",
+    "u32",
+    "u8[]"
+   ],
+   "kind": "command",
+   "name": "set_config_block",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemInfo.sos_message_notify": {
+   "cid": 62,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "SosMessageNotify",
+   "kind": "notify",
+   "name": "sos_message_notify",
+   "response": [
+    "u8"
+   ],
+   "response_names": [
+    "sos_message"
+   ]
+  },
+  "systemInfo.write_config_block": {
+   "args": [],
+   "cid": 43,
+   "did": 17,
+   "group": "systemInfo",
+   "java": "WriteConfigBlock",
+   "java_args": [],
+   "kind": "command",
+   "name": "write_config_block",
+   "response": [],
+   "toys": {
+    "Specdrums": 1,
+    "SpheroBolt": null,
+    "SpheroHugo": 1,
+    "SpheroRVR": 1
+   }
+  },
+  "systemMode.enable_desktoy_mode": {
+   "args": [
+    "u8"
+   ],
+   "cid": 41,
+   "did": 18,
+   "group": "systemMode",
+   "java": "EnableDesktoyMode",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_desktoy_mode",
+   "response": [],
+   "toys": {
+    "SpheroMini": null
+   }
+  },
+  "systemMode.enable_out_of_box_state": {
+   "args": [
+    "u8"
+   ],
+   "cid": 44,
+   "did": 18,
+   "group": "systemMode",
+   "java": "EnableOutOfBoxState",
+   "java_args": [
+    "bool"
+   ],
+   "kind": "command",
+   "name": "enable_out_of_box_state",
+   "response": [],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  },
+  "systemMode.get_out_of_box_state": {
+   "args": [],
+   "cid": 43,
+   "did": 18,
+   "group": "systemMode",
+   "java": "GetOutOfBoxState",
+   "java_args": [],
+   "kind": "command",
+   "name": "get_out_of_box_state",
+   "response": [],
+   "response_names": [
+    "is_enabled"
+   ],
+   "toys": {
+    "SpheroRVR": 1
+   }
+  }
+ },
+ "toys": {
+  "BB8": [
+   "bootloader.begin_reflash",
+   "bootloader.here_is_page",
+   "bootloader.jump_to_main",
+   "core.enable_battery_state_changed_notify",
+   "core.get_bluetooth_info",
+   "core.get_charger_state",
+   "core.get_factory_config_block_crc",
+   "core.get_power_state",
+   "core.get_versions",
+   "core.jump_to_bootloader",
+   "core.ping",
+   "core.set_bluetooth_name",
+   "core.set_inactivity_timeout",
+   "core.sleep",
+   "sphero.boost",
+   "sphero.configure_collision_detection",
+   "sphero.configure_locator",
+   "sphero.get_chassis_id",
+   "sphero.get_persistent_options",
+   "sphero.get_sku",
+   "sphero.get_temperature",
+   "sphero.get_temporary_options",
+   "sphero.roll",
+   "sphero.self_level",
+   "sphero.set_back_led_brightness",
+   "sphero.set_data_streaming",
+   "sphero.set_heading",
+   "sphero.set_main_led",
+   "sphero.set_motion_timeout",
+   "sphero.set_persistent_options",
+   "sphero.set_raw_motors",
+   "sphero.set_rotation_rate",
+   "sphero.set_stabilization",
+   "sphero.set_temporary_options"
+  ],
+  "BB9E": [
+   "animatronic.enable_idle_animations",
+   "animatronic.enable_trophy_mode",
+   "animatronic.get_trophy_mode_enabled",
+   "animatronic.play_animation",
+   "animatronic.stop_animation",
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.reset_yaw",
+   "drive.set_raw_motors",
+   "drive.set_stabilization",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.get_chassis_id",
+   "factoryTest.get_factory_mode_challenge",
+   "firmware.get_pending_update_flags",
+   "io.play_audio_file",
+   "io.set_all_leds_with16_bit_mask",
+   "io.start_idle_led_animation",
+   "power.enable_battery_state_changed_notify",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enter_deep_sleep",
+   "power.get_battery_state",
+   "power.get_battery_voltage",
+   "power.sleep",
+   "power.wake",
+   "sensor.configure_collision_detection",
+   "sensor.enable_accelerometer_activity_notify",
+   "sensor.enable_gyro_activity_notify",
+   "sensor.enable_gyro_max_notify",
+   "sensor.get_extended_sensor_streaming_mask",
+   "sensor.get_sensor_streaming_mask",
+   "sensor.reset_locator_x_and_y",
+   "sensor.set_accelerometer_activity_threshold",
+   "sensor.set_extended_sensor_streaming_mask",
+   "sensor.set_gyro_activity_threshold",
+   "sensor.set_locator_flags",
+   "sensor.set_sensor_streaming_mask",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_secondary_main_app_version",
+   "systemInfo.get_secondary_mcu_bootloader_version",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_three_character_sku"
+  ],
+  "Ollie": [
+   "bootloader.begin_reflash",
+   "bootloader.here_is_page",
+   "bootloader.jump_to_main",
+   "core.enable_battery_state_changed_notify",
+   "core.get_bluetooth_info",
+   "core.get_charger_state",
+   "core.get_power_state",
+   "core.get_versions",
+   "core.jump_to_bootloader",
+   "core.ping",
+   "core.set_bluetooth_name",
+   "core.set_inactivity_timeout",
+   "core.sleep",
+   "sphero.boost",
+   "sphero.configure_collision_detection",
+   "sphero.configure_locator",
+   "sphero.get_chassis_id",
+   "sphero.get_persistent_options",
+   "sphero.get_sku",
+   "sphero.get_temperature",
+   "sphero.get_temporary_options",
+   "sphero.roll",
+   "sphero.self_level",
+   "sphero.set_back_led_brightness",
+   "sphero.set_data_streaming",
+   "sphero.set_heading",
+   "sphero.set_main_led",
+   "sphero.set_motion_timeout",
+   "sphero.set_persistent_options",
+   "sphero.set_raw_motors",
+   "sphero.set_rotation_rate",
+   "sphero.set_stabilization",
+   "sphero.set_temporary_options"
+  ],
+  "R2D2": [
+   "animatronic.enable_head_reset_to_zero_notify",
+   "animatronic.enable_idle_animations",
+   "animatronic.enable_leg_action_notify",
+   "animatronic.enable_trophy_mode",
+   "animatronic.get_head_position",
+   "animatronic.get_leg_action",
+   "animatronic.get_leg_position",
+   "animatronic.get_trophy_mode_enabled",
+   "animatronic.perform_leg_action",
+   "animatronic.play_animation",
+   "animatronic.set_head_position",
+   "animatronic.set_leg_position",
+   "animatronic.stop_animation",
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.generic_raw_motor",
+   "drive.reset_yaw",
+   "drive.set_raw_motors",
+   "drive.set_stabilization",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_factory_mode_challenge",
+   "firmware.get_pending_update_flags",
+   "io.get_audio_volume",
+   "io.play_audio_file",
+   "io.set_all_leds_with16_bit_mask",
+   "io.set_audio_volume",
+   "io.start_idle_led_animation",
+   "io.stop_all_audio",
+   "power.enable_battery_state_changed_notify",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enter_deep_sleep",
+   "power.get_battery_state",
+   "power.get_battery_voltage",
+   "power.get_battery_voltage_state",
+   "power.sleep",
+   "power.wake",
+   "sensor.configure_collision_detection",
+   "sensor.enable_accelerometer_activity_notify",
+   "sensor.enable_gyro_activity_notify",
+   "sensor.enable_gyro_max_notify",
+   "sensor.get_extended_sensor_streaming_mask",
+   "sensor.get_sensor_streaming_mask",
+   "sensor.reset_locator_x_and_y",
+   "sensor.set_accelerometer_activity_threshold",
+   "sensor.set_extended_sensor_streaming_mask",
+   "sensor.set_gyro_activity_threshold",
+   "sensor.set_locator_flags",
+   "sensor.set_sensor_streaming_mask",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_secondary_main_app_version",
+   "systemInfo.get_secondary_mcu_bootloader_version",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_three_character_sku"
+  ],
+  "R2Q5": [
+   "animatronic.enable_head_reset_to_zero_notify",
+   "animatronic.enable_idle_animations",
+   "animatronic.enable_leg_action_notify",
+   "animatronic.enable_trophy_mode",
+   "animatronic.get_head_position",
+   "animatronic.get_leg_action",
+   "animatronic.get_leg_position",
+   "animatronic.get_trophy_mode_enabled",
+   "animatronic.perform_leg_action",
+   "animatronic.play_animation",
+   "animatronic.set_head_position",
+   "animatronic.set_leg_position",
+   "animatronic.stop_animation",
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.generic_raw_motor",
+   "drive.reset_yaw",
+   "drive.set_raw_motors",
+   "drive.set_stabilization",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_factory_mode_challenge",
+   "firmware.get_pending_update_flags",
+   "io.get_audio_volume",
+   "io.play_audio_file",
+   "io.set_all_leds_with16_bit_mask",
+   "io.set_audio_volume",
+   "io.start_idle_led_animation",
+   "io.stop_all_audio",
+   "power.enable_battery_state_changed_notify",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enter_deep_sleep",
+   "power.get_battery_state",
+   "power.get_battery_voltage",
+   "power.get_battery_voltage_state",
+   "power.sleep",
+   "power.wake",
+   "sensor.configure_collision_detection",
+   "sensor.enable_accelerometer_activity_notify",
+   "sensor.enable_gyro_activity_notify",
+   "sensor.enable_gyro_max_notify",
+   "sensor.get_extended_sensor_streaming_mask",
+   "sensor.get_sensor_streaming_mask",
+   "sensor.reset_locator_x_and_y",
+   "sensor.set_accelerometer_activity_threshold",
+   "sensor.set_extended_sensor_streaming_mask",
+   "sensor.set_gyro_activity_threshold",
+   "sensor.set_locator_flags",
+   "sensor.set_sensor_streaming_mask",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_secondary_main_app_version",
+   "systemInfo.get_secondary_mcu_bootloader_version",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_three_character_sku"
+  ],
+  "SPRKPlus": [
+   "bootloader.begin_reflash",
+   "bootloader.here_is_page",
+   "bootloader.jump_to_main",
+   "core.enable_battery_state_changed_notify",
+   "core.get_bluetooth_info",
+   "core.get_charger_state",
+   "core.get_factory_config_block_crc",
+   "core.get_power_state",
+   "core.get_versions",
+   "core.jump_to_bootloader",
+   "core.ping",
+   "core.set_bluetooth_name",
+   "core.set_inactivity_timeout",
+   "core.sleep",
+   "sphero.boost",
+   "sphero.configure_collision_detection",
+   "sphero.configure_locator",
+   "sphero.get_chassis_id",
+   "sphero.get_persistent_options",
+   "sphero.get_sku",
+   "sphero.get_temperature",
+   "sphero.get_temporary_options",
+   "sphero.roll",
+   "sphero.self_level",
+   "sphero.set_back_led_brightness",
+   "sphero.set_data_streaming",
+   "sphero.set_heading",
+   "sphero.set_main_led",
+   "sphero.set_motion_timeout",
+   "sphero.set_persistent_options",
+   "sphero.set_raw_motors",
+   "sphero.set_rotation_rate",
+   "sphero.set_stabilization",
+   "sphero.set_temporary_options"
+  ],
+  "Specdrums": [
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.get_supported_cids",
+   "apiAndShell.get_supported_dids",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "factoryTest.enable_extended_life_test",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_factory_mode_challenge",
+   "factoryTest.get_factory_mode_status",
+   "io.enable_color_tap_notify",
+   "io.get_active_color_palette",
+   "io.get_color_identification_report",
+   "io.load_color_palette",
+   "io.save_color_palette",
+   "io.set_active_color_palette",
+   "io.set_all_leds_with8_bit_mask",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enable_charger_state_changed_notify",
+   "power.enter_deep_sleep",
+   "power.force_battery_refresh",
+   "power.get_battery_adc_reading",
+   "power.get_battery_calibration_slope_and_intercept",
+   "power.get_battery_voltage_in_volts",
+   "power.get_battery_voltage_state",
+   "power.get_battery_voltage_state_thresholds",
+   "power.get_charger_state",
+   "power.set_battery_calibration_slope_and_intercept",
+   "power.sleep",
+   "power.wake",
+   "sensor.get_rgbc_sensor_values",
+   "systemInfo.clear_event_log",
+   "systemInfo.erase_config_block",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_boot_reason",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_config_block",
+   "systemInfo.get_core_up_time_in_milliseconds",
+   "systemInfo.get_event_log_data",
+   "systemInfo.get_event_log_status",
+   "systemInfo.get_last_error_info",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_manufacturing_date",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_sku",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_swd_locking_status",
+   "systemInfo.set_config_block",
+   "systemInfo.write_config_block"
+  ],
+  "Sphero": [
+   "bootloader.begin_reflash",
+   "bootloader.here_is_page",
+   "bootloader.jump_to_main",
+   "core.enable_battery_state_changed_notify",
+   "core.get_bluetooth_info",
+   "core.get_charger_state",
+   "core.get_power_state",
+   "core.get_versions",
+   "core.jump_to_bootloader",
+   "core.ping",
+   "core.set_bluetooth_name",
+   "core.set_inactivity_timeout",
+   "core.sleep",
+   "sphero.boost",
+   "sphero.configure_collision_detection",
+   "sphero.configure_locator",
+   "sphero.get_chassis_id",
+   "sphero.get_persistent_options",
+   "sphero.get_temperature",
+   "sphero.get_temporary_options",
+   "sphero.roll",
+   "sphero.self_level",
+   "sphero.set_back_led_brightness",
+   "sphero.set_data_streaming",
+   "sphero.set_heading",
+   "sphero.set_main_led",
+   "sphero.set_motion_timeout",
+   "sphero.set_persistent_options",
+   "sphero.set_raw_motors",
+   "sphero.set_rotation_rate",
+   "sphero.set_stabilization",
+   "sphero.set_temporary_options"
+  ],
+  "SpheroBolt": [
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.get_supported_cids",
+   "apiAndShell.get_supported_dids",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_advertising_name",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.reset_yaw",
+   "drive.set_pitch_torque_modification_value",
+   "drive.set_raw_motors",
+   "drive.set_stabilization",
+   "factoryTest.enable_extended_life_test",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_factory_mode_challenge",
+   "factoryTest.get_factory_mode_status",
+   "firmware.get_pending_update_flags",
+   "io.assign_compressed_frame_player_frames_to_animation",
+   "io.delete_all_compressed_frame_player_animations_and_frames",
+   "io.draw_compressed_frame_player_fill",
+   "io.draw_compressed_frame_player_line",
+   "io.get_compressed_frame_player_list_of_frames",
+   "io.override_compressed_frame_player_animation_global_settings",
+   "io.pause_compressed_frame_player_animation",
+   "io.play_compressed_frame_player_animation",
+   "io.play_compressed_frame_player_animation_with_loop_option",
+   "io.play_compressed_frame_player_frame",
+   "io.reset_compressed_frame_player_animation",
+   "io.resume_compressed_frame_player_animation",
+   "io.save_compressed_frame_player64_bit_frame",
+   "io.save_compressed_frame_player_animation",
+   "io.save_compressed_frame_player_animation_without_frames",
+   "io.set_all_leds_with8_bit_mask",
+   "io.set_compressed_frame_player",
+   "io.set_compressed_frame_player_frame_rotation",
+   "io.set_compressed_frame_player_one_color",
+   "io.set_compressed_frame_player_pixel",
+   "io.set_compressed_frame_player_single_character",
+   "io.set_compressed_frame_player_text_scrolling",
+   "io.set_led",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enable_charger_state_changed_notify",
+   "power.enter_deep_sleep",
+   "power.get_battery_voltage",
+   "power.get_battery_voltage_state",
+   "power.get_charger_state",
+   "power.sleep",
+   "power.wake",
+   "sensor.configure_collision_detection",
+   "sensor.enable_gyro_max_notify",
+   "sensor.get_ambient_light_sensor_value",
+   "sensor.get_bot_to_bot_infrared_readings",
+   "sensor.get_extended_sensor_streaming_mask",
+   "sensor.get_sensor_streaming_mask",
+   "sensor.listen_for_robot_to_robot_infrared_message",
+   "sensor.magnetometer_calibrate_to_north",
+   "sensor.reset_locator_x_and_y",
+   "sensor.send_robot_to_robot_infrared_message",
+   "sensor.set_extended_sensor_streaming_mask",
+   "sensor.set_locator_flags",
+   "sensor.set_sensor_streaming_mask",
+   "sensor.start_robot_to_robot_infrared_broadcasting",
+   "sensor.start_robot_to_robot_infrared_evading",
+   "sensor.start_robot_to_robot_infrared_following",
+   "sensor.stop_robot_to_robot_infrared_broadcasting",
+   "sensor.stop_robot_to_robot_infrared_evading",
+   "sensor.stop_robot_to_robot_infrared_following",
+   "systemInfo.erase_config_block",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_boot_reason",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_config_block",
+   "systemInfo.get_last_error_info",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_manufacturing_date",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_sku",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_swd_locking_status",
+   "systemInfo.set_config_block",
+   "systemInfo.write_config_block"
+  ],
+  "SpheroHugo": [
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.get_supported_cids",
+   "apiAndShell.get_supported_dids",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_advertising_name",
+   "drive.drive_with_heading",
+   "drive.enable_motor_fault_notify",
+   "drive.generic_raw_motor",
+   "drive.get_component_parameters",
+   "drive.get_motor_fault_state",
+   "drive.reset_yaw",
+   "drive.set_component_parameters",
+   "drive.set_control_system_type",
+   "drive.set_custom_control_system_timeout",
+   "drive.set_pitch_torque_modification_value",
+   "drive.set_raw_motors",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_factory_mode_challenge",
+   "factoryTest.get_factory_mode_status",
+   "firmware.clear_pending_update_processors",
+   "firmware.get_all_updatable_processors",
+   "firmware.get_current_application_id",
+   "firmware.get_pending_update_for_processors",
+   "firmware.get_version_for_updatable_processors",
+   "firmware.reset_with_parameters",
+   "firmware.set_pending_update_for_processors",
+   "io.get_active_color_palette",
+   "io.get_color_identification_report",
+   "io.load_color_palette",
+   "io.release_led_requests",
+   "io.save_color_palette",
+   "io.set_active_color_palette",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enable_charger_state_changed_notify",
+   "power.enter_deep_sleep",
+   "power.force_battery_refresh",
+   "power.get_battery_adc_reading",
+   "power.get_battery_calibration_slope_and_intercept",
+   "power.get_battery_percentage",
+   "power.get_battery_voltage_in_volts",
+   "power.get_battery_voltage_state",
+   "power.get_battery_voltage_state_thresholds",
+   "power.get_charger_state",
+   "power.set_battery_calibration_slope_and_intercept",
+   "power.sleep",
+   "power.wake",
+   "sensor.get_rgbc_sensor_values",
+   "systemInfo.erase_config_block",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_boot_reason",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_config_block",
+   "systemInfo.get_core_up_time_in_milliseconds",
+   "systemInfo.get_last_error_info",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_sku",
+   "systemInfo.get_stats_id",
+   "systemInfo.set_config_block",
+   "systemInfo.write_config_block"
+  ],
+  "SpheroMini": [
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.reset_yaw",
+   "drive.set_raw_motors",
+   "drive.set_stabilization",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_chassis_id",
+   "firmware.get_pending_update_flags",
+   "io.set_all_leds_with16_bit_mask",
+   "io.start_idle_led_animation",
+   "power.enable_battery_state_changed_notify",
+   "power.enter_deep_sleep",
+   "power.get_battery_percentage",
+   "power.get_battery_state",
+   "power.get_battery_voltage",
+   "power.get_battery_voltage_state",
+   "power.sleep",
+   "power.wake",
+   "sensor.configure_collision_detection",
+   "sensor.enable_collision_detected_notify",
+   "sensor.enable_gyro_max_notify",
+   "sensor.get_extended_sensor_streaming_mask",
+   "sensor.get_sensor_streaming_mask",
+   "sensor.reset_locator_x_and_y",
+   "sensor.set_extended_sensor_streaming_mask",
+   "sensor.set_locator_flags",
+   "sensor.set_sensor_streaming_mask",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_model_number",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_three_character_sku",
+   "systemMode.enable_desktoy_mode"
+  ],
+  "SpheroRVR": [
+   "apiAndShell.get_api_protocol_version",
+   "apiAndShell.get_supported_cids",
+   "apiAndShell.get_supported_dids",
+   "apiAndShell.ping",
+   "apiAndShell.send_command_to_shell",
+   "connection.get_bluetooth_advertising_name",
+   "connection.get_bluetooth_name",
+   "connection.set_bluetooth_name",
+   "drive.drive_with_heading",
+   "drive.enable_motor_fault_notify",
+   "drive.enable_motor_stall_notify",
+   "drive.get_component_parameters",
+   "drive.get_motor_fault_state",
+   "drive.reset_yaw",
+   "drive.set_component_parameters",
+   "drive.set_control_system_type",
+   "drive.set_custom_control_system_timeout",
+   "drive.set_raw_motors",
+   "factoryTest.enable_extended_life_test",
+   "factoryTest.enter_factory_mode",
+   "factoryTest.exit_factory_mode",
+   "factoryTest.get_chassis_id",
+   "factoryTest.get_factory_mode_challenge",
+   "factoryTest.get_factory_mode_status",
+   "firmware.clear_pending_update_processors",
+   "firmware.get_all_updatable_processors",
+   "firmware.get_current_application_id",
+   "firmware.get_pending_update_for_processors",
+   "firmware.get_version_for_updatable_processors",
+   "firmware.reset_with_parameters",
+   "firmware.set_pending_update_for_processors",
+   "io.assign_compressed_frame_player_frames_to_animation",
+   "io.delete_all_compressed_frame_player_animations_and_frames",
+   "io.get_active_color_palette",
+   "io.get_color_identification_report",
+   "io.get_compressed_frame_player_frame_info_type",
+   "io.get_compressed_frame_player_list_of_frames",
+   "io.load_color_palette",
+   "io.pause_compressed_frame_player_animation",
+   "io.play_compressed_frame_player_animation",
+   "io.play_compressed_frame_player_animation_with_loop_option",
+   "io.play_compressed_frame_player_frame",
+   "io.release_led_requests",
+   "io.reset_compressed_frame_player_animation",
+   "io.resume_compressed_frame_player_animation",
+   "io.save_color_palette",
+   "io.save_compressed_frame_player16_bit_frame",
+   "io.save_compressed_frame_player_animation",
+   "io.save_compressed_frame_player_animation_without_frames",
+   "io.set_active_color_palette",
+   "io.set_all_leds_with32_bit_mask",
+   "io.set_compressed_frame_player_one_color",
+   "power.enable_battery_voltage_state_change_notify",
+   "power.enable_efuse",
+   "power.enter_deep_sleep",
+   "power.force_battery_refresh",
+   "power.get_battery_percentage",
+   "power.get_battery_voltage_in_volts",
+   "power.get_battery_voltage_state",
+   "power.get_battery_voltage_state_thresholds",
+   "power.get_current_sense_amplifier_current",
+   "power.get_efuse_fault_status",
+   "power.sleep",
+   "power.wake",
+   "sensor.clear_streaming_service",
+   "sensor.configure_sensitivity_based_collision_detection",
+   "sensor.configure_streaming_service",
+   "sensor.enable_color_detection",
+   "sensor.enable_color_detection_notify",
+   "sensor.enable_gyro_max_notify",
+   "sensor.enable_motor_current_notify",
+   "sensor.enable_motor_thermal_protection_status_notify",
+   "sensor.enable_robot_infrared_message_notify",
+   "sensor.enable_sensitivity_based_collision_detection_notify",
+   "sensor.get_ambient_light_sensor_value",
+   "sensor.get_bot_to_bot_infrared_readings",
+   "sensor.get_current_detected_color_reading",
+   "sensor.get_motor_temperature",
+   "sensor.get_motor_thermal_protection_status",
+   "sensor.get_rgbc_sensor_values",
+   "sensor.magnetometer_calibrate_to_north",
+   "sensor.reset_locator_x_and_y",
+   "sensor.send_infrared_message",
+   "sensor.set_locator_flags",
+   "sensor.start_robot_to_robot_infrared_broadcasting",
+   "sensor.start_robot_to_robot_infrared_evading",
+   "sensor.start_robot_to_robot_infrared_following",
+   "sensor.start_streaming_service",
+   "sensor.stop_robot_to_robot_infrared_broadcasting",
+   "sensor.stop_robot_to_robot_infrared_evading",
+   "sensor.stop_robot_to_robot_infrared_following",
+   "sensor.stop_streaming_service",
+   "systemInfo.clear_event_log",
+   "systemInfo.clear_sos_message",
+   "systemInfo.enable_sos_message_notify",
+   "systemInfo.erase_config_block",
+   "systemInfo.get_board_revision",
+   "systemInfo.get_boot_reason",
+   "systemInfo.get_bootloader_version",
+   "systemInfo.get_config_block",
+   "systemInfo.get_core_up_time_in_milliseconds",
+   "systemInfo.get_event_log_data",
+   "systemInfo.get_event_log_status",
+   "systemInfo.get_last_error_info",
+   "systemInfo.get_mac_address",
+   "systemInfo.get_main_app_version",
+   "systemInfo.get_manufacturing_date",
+   "systemInfo.get_processor_name",
+   "systemInfo.get_sku",
+   "systemInfo.get_sos_message",
+   "systemInfo.get_stats_id",
+   "systemInfo.get_swd_locking_status",
+   "systemInfo.set_config_block",
+   "systemInfo.write_config_block",
+   "systemMode.enable_out_of_box_state",
+   "systemMode.get_out_of_box_state"
+  ]
+ }
+}

@@ -54,8 +54,13 @@ class SystemInfo(Commands):
         return toy._execute(SystemInfo._encode(toy, 3, proc)).data[0]
 
     @staticmethod
-    def get_mac_address(toy, proc=None):
-        return toy._execute(SystemInfo._encode(toy, 6, proc)).data
+    def get_mac_address(toy, proc=None) -> str:
+        """The robot answers with the address as ASCII hex (``b'f4e3e86a0a54'``): returned as ``'F4:E3:E8:6A:0A:54'``."""
+        data = bytes(toy._execute(SystemInfo._encode(toy, 6, proc)).data)
+        text = data.decode('ascii', 'replace').strip('\0').upper()
+        if len(text) == 12 and all(c in '0123456789ABCDEF' for c in text):
+            return ':'.join(text[i:i + 2] for i in range(0, 12, 2))
+        return ':'.join(f'{b:02X}' for b in data)  # raw 6-byte form
 
     @staticmethod
     def get_model_number(toy, proc=None):
@@ -75,7 +80,7 @@ class SystemInfo(Commands):
 
     @staticmethod
     def get_processor_name(toy, proc=None):
-        return toy._execute(SystemInfo._encode(toy, 31, proc)).data.rstrip(b'\0')
+        return bytes(toy._execute(SystemInfo._encode(toy, 31, proc)).data).rstrip(b'\0').decode('utf_8', 'replace')
 
     @staticmethod
     def get_boot_reason(toy, proc=None):
@@ -103,17 +108,17 @@ class SystemInfo(Commands):
 
     @staticmethod
     def get_config_block(toy, proc=None):
-        data = toy._execute(SystemInfo.get_config_block(SystemInfo._encode(toy, 44, proc).data))
+        data = toy._execute(SystemInfo._encode(toy, 44, proc)).data
         return ConfigBlock(*struct.unpack('>2I', data[:8]), data[8:])
 
     @staticmethod
     def set_config_block(toy, metadata_version, config_block_version, application_data, proc=None):
         toy._execute(SystemInfo._encode(
-            45, proc, [*to_bytes(metadata_version, 4), *to_bytes(config_block_version, 4), *application_data]))
+            toy, 45, proc, [*to_bytes(metadata_version, 4), *to_bytes(config_block_version, 4), *application_data]))
 
     @staticmethod
-    def erase_config_block(toy, j, proc=None):
-        toy._execute(SystemInfo._encode(toy, 46, proc, to_bytes(j, 4)))
+    def erase_config_block(toy, config_block_version: int, proc=None):
+        toy._execute(SystemInfo._encode(toy, 46, proc, to_bytes(config_block_version, 4)))
 
     @staticmethod
     def get_swd_locking_status(toy, proc=None):
@@ -126,7 +131,7 @@ class SystemInfo(Commands):
 
     @staticmethod
     def get_sku(toy, proc=None):
-        return toy._execute(SystemInfo._encode(toy, 56, proc)).data.rstrip(b'\0')
+        return bytes(toy._execute(SystemInfo._encode(toy, 56, proc)).data).rstrip(b'\0').decode('utf_8', 'replace')
 
     @staticmethod
     def get_core_up_time_in_milliseconds(toy, proc=None):
@@ -137,8 +142,8 @@ class SystemInfo(Commands):
         return EventLogStatus(*struct.unpack('>3I', toy._execute(SystemInfo._encode(toy, 58, proc)).data))
 
     @staticmethod
-    def get_event_log_data(toy, j, j2, proc=None):  # unknown name
-        return toy._execute(SystemInfo._encode(toy, 59, proc, to_bytes(j, 4) + to_bytes(j2, 4))).data
+    def get_event_log_data(toy, offset: int, length: int, proc=None):
+        return toy._execute(SystemInfo._encode(toy, 59, proc, to_bytes(offset, 4) + to_bytes(length, 4))).data
 
     @staticmethod
     def clear_event_log(toy, proc=None):
