@@ -33,6 +33,7 @@ class Toy:
     def __init__(self, toy, adapter_cls):
         self.address = toy.address
         self.name = toy.name
+        self._device = toy  # what the scan returned; adapters that can use it connect faster and more reliably
 
         self.__adapter = None
         self.__adapter_cls = adapter_cls
@@ -43,30 +44,59 @@ class Toy:
         self._sensor_controller = None
 
         self.__thread = None
+        self.__link_lost = False
         self.__packet_queue = SimpleQueue()
 
     def __repr__(self):
         return f'{self.name} ({self.address})'
 
+    connect_attempts = 2
+    probe_timeout = 3.0  # seconds to wait for the ping that proves a new connection really works
+
     def __enter__(self):
         if self.__adapter is not None:
             raise RuntimeError('Toy already in context manager')
-        self.__adapter = self.__adapter_cls(self.address)
-        self.__thread = threading.Thread(target=self.__process_packet)
-        try:
-            for uuid, data in self._handshake:
-                self.__adapter.write(uuid, data)
-            self.__adapter.set_callback(self._response_uuid, self.__api_read)
-            self.__thread.start()
-        except:
-            self.__exit__(None, None, None)
-            raise
-        return self
+        for attempt in range(1, self.connect_attempts + 1):
+            try:
+                self.__open()
+                return self
+            except Exception:
+                if self.__adapter is not None:
+                    self.__exit__(None, None, None)
+                if attempt == self.connect_attempts:
+                    raise
+                time.sleep(1)
+
+    def __open(self):
+        target = self._device if getattr(self.__adapter_cls, 'accepts_device', False) else self.address
+        self.__link_lost = False
+        self.__adapter = self.__adapter_cls(target)
+        if hasattr(self.__adapter, 'on_disconnect'):
+            self.__adapter.on_disconnect = self.__on_link_lost
+        self.__thread = threading.Thread(target=self.__process_packet, daemon=True)
+        for uuid, data in self._handshake:
+            self.__adapter.write(uuid, data)
+        self.__adapter.set_callback(self._response_uuid, self.__api_read)
+        self.__thread.start()
+        # A fresh BLE link (Windows especially) can flap for a few seconds and silently drop what is sent: make sure
+        # the robot actually answers before handing the connection out
+        ping = getattr(self, 'ping', None)
+        if ping is not None:
+            self._response_timeout = self.probe_timeout
+            try:
+                ping(proc=1) if self._require_target else ping()
+            except futures.TimeoutError:
+                raise ConnectionError(f'{self} connected but did not answer') from None
+            finally:
+                del self._response_timeout
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        self.__adapter.close()
+        try:
+            self.__adapter.close()
+        except Exception:
+            pass  # the link is already gone
         self.__adapter = None
-        if self.__thread.is_alive():
+        if self.__thread is not None and self.__thread.is_alive():
             self.__packet_queue.put(None)
             self.__thread.join()
         self.__packet_queue = SimpleQueue()
@@ -77,21 +107,44 @@ class Toy:
             if payload is None:
                 break
             # print('request ' + ' '.join([hex(c) for c in payload]))
-            while payload:
-                self.__adapter.write(self._send_uuid, payload[:20])
-                payload = payload[20:]
+            adapter = self.__adapter
+            try:
+                while payload and adapter is not None:
+                    adapter.write(self._send_uuid, payload[:20])
+                    payload = payload[20:]
+            except Exception:
+                pass  # link dropped: the caller waiting for the answer gets a TimeoutError instead of a dead thread
             time.sleep(self.toy_type.cmd_safe_interval)
+
+    def __on_link_lost(self):
+        """The robot dropped the Bluetooth link: fail everything waiting for an answer now, not after a timeout."""
+        self.__link_lost = True
+        for queue in list(self.__waiting.values()):
+            while not queue.empty():
+                future = queue.get()
+                if not future.done():
+                    future.set_exception(self.__link_lost_error())
+
+    def __link_lost_error(self):
+        return ConnectionError(f'{self} dropped the Bluetooth connection. Keep it close to the PC, and make sure it '
+                               f'is not paired in Windows Bluetooth settings or open in another app.')
 
     def _execute(self, packet):
         if self.__adapter is None:
             raise RuntimeError('Use toys in context manager')
+        if self.__link_lost:
+            raise self.__link_lost_error()
         self.__packet_queue.put(packet.build())
         return self._wait_packet(packet.id)
 
-    def _wait_packet(self, key, timeout=10.0, check_error=False):
+    _response_timeout = 10.0
+
+    def _wait_packet(self, key, timeout=None, check_error=False):
         future = futures.Future()
         self.__waiting[key].put(future)
-        packet = future.result(timeout)
+        if self.__link_lost and not future.done():  # dropped between sending and registering
+            future.set_exception(self.__link_lost_error())
+        packet = future.result(timeout or self._response_timeout)
         if check_error:
             packet.check_error()
         return packet
@@ -130,32 +183,4 @@ class ToyV2(Toy):
     _packet = PacketV2
     _handshake = []
 
-    _response_uuid = _send_uuid = '00010002-574f-4f20-5370-6865726f2121' #Original
-    #_response_uuid = '22bb746f-2ba6-7554-2d6f-726568705327'
-    #_send_uuid =     '22bb746f-2ba1-7554-2d6f-726568705327'
-    #_send_uuid =     '00010002-574f-4f20-5370-6865726f2121'
-    #_response_uuid = '00020002-574f-4f20-5370-6865726f2121'
-
-    # _response_uuid = _send_uuid = '00010001-574f-4f20-5370-6865726f2121' #Available responses
-    # _response_uuid = _send_uuid = '00010002-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '00010003-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '00020001-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '00020002-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '00020004-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '00020005-574f-4f20-5370-6865726f2121'
-    # _response_uuid = _send_uuid = '22bb746f-2bbd-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2bb2-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2bbf-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2ba0-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2ba1-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2ba6-7554-2d6f-726568705327'
-    # _response_uuid = _send_uuid = '22bb746f-2bb0-7554-2d6f-726568705327'
-
-#Some values found in apk - should revisit what values may be per robot
-#Adaptor.BLEService = "22bb746f2bb075542d6f726568705327";
-#Adaptor.WakeCharacteristic = "22bb746f2bbf75542d6f726568705327";
-#Adaptor.TXPowerCharacteristic = "22bb746f2bb275542d6f726568705327";
-#Adaptor.AntiDosCharacteristic = "22bb746f2bbd75542d6f726568705327";
-#Adaptor.RobotControlService = "22bb746f2ba075542d6f726568705327";
-#Adaptor.CommandsCharacteristic = "22bb746f2ba175542d6f726568705327";
-#Adaptor.ResponseCharacteristic = "22bb746f2ba675542d6f726568705327";
+    _response_uuid = _send_uuid = '00010002-574f-4f20-5370-6865726f2121'

@@ -108,6 +108,7 @@ class Sphero(Toy):
     get_persistent_options = SpheroCmd.get_persistent_options
     get_temperature = SpheroCmd.get_temperature
     set_temporary_options = SpheroCmd.set_temporary_options
+    get_temporary_options = SpheroCmd.get_temporary_options
     roll = SpheroCmd.roll
     self_level = SpheroCmd.self_level
     set_back_led_brightness = SpheroCmd.set_back_led_brightness

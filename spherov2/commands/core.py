@@ -2,8 +2,8 @@ import struct
 from enum import IntEnum
 
 from spherov2.commands import Commands
-from spherov2.helper import to_bytes, to_int
-from spherov2.listeners.core import Versions, BluetoothInfo, PowerState, PowerStates
+from spherov2.helper import to_bytes, to_int, to_text_bytes
+from spherov2.listeners.core import Versions, BluetoothInfo, PowerState
 
 
 class IntervalOptions(IntEnum):
@@ -30,7 +30,7 @@ class Core(Commands):
 
     @staticmethod
     def ping(toy, proc=None):
-        return Core._encode(toy, 1, proc)
+        toy._execute(Core._encode(toy, 1, proc))
 
     @staticmethod
     def get_versions(toy, proc=None):
@@ -44,8 +44,8 @@ class Core(Commands):
         )
 
     @staticmethod
-    def set_bluetooth_name(toy, name: bytes, proc=None):
-        toy._execute(Core._encode(toy, 16, proc, [*name, 0]))
+    def set_bluetooth_name(toy, name, proc=None):
+        toy._execute(Core._encode(toy, 16, proc, to_text_bytes(name)))
 
     @staticmethod
     def get_bluetooth_info(toy, proc=None):

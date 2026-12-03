@@ -1,3 +1,4 @@
+import struct
 from functools import lru_cache
 
 from spherov2.types import Color
@@ -8,7 +9,20 @@ def to_int(ba):
 
 
 def to_bytes(i: int, size):
-    return i.to_bytes(size, byteorder='big')
+    return int(i).to_bytes(size, byteorder='big')
+
+
+def to_text_bytes(text) -> bytes:
+    """Encodes text the way the official app does (``String.getBytes()``): raw bytes, no terminator.
+    Accepts ``str`` or bytes-like."""
+    if isinstance(text, str):
+        return text.encode('utf_8')
+    return bytes(text)
+
+
+def to_float_bytes(*values: float) -> bytes:
+    """Big-endian IEEE-754 single precision floats."""
+    return struct.pack('>%df' % len(values), *values)
 
 
 @lru_cache(None)

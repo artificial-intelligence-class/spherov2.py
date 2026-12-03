@@ -81,9 +81,9 @@ class BOLT(ToyV2):
                                                            ApiAndShell.send_string_to_console)  # SendStringToConsoleCommand
 
     # Connection
-    get_bluetooth_advertising_name = Connection.get_bluetooth_advertising_name  # GetBluetoothAdvertisingNameCommand
-    get_bluetooth_name = Connection.get_bluetooth_name  # GetBluetoothNameCommand
-    set_bluetooth_name = Connection.set_bluetooth_name  # SetBluetoothNameCommand
+    get_bluetooth_advertising_name = partialmethod(Connection.get_bluetooth_advertising_name, proc=Processors.PRIMARY)  # GetBluetoothAdvertisingNameCommand
+    get_bluetooth_name = partialmethod(Connection.get_bluetooth_name, proc=Processors.PRIMARY)  # GetBluetoothNameCommand
+    set_bluetooth_name = partialmethod(Connection.set_bluetooth_name, proc=Processors.PRIMARY)  # SetBluetoothNameCommand
 
     #Drive - Driving done on the Secondary Processor
     drive_with_heading = partialmethod(Drive.drive_with_heading,
@@ -98,7 +98,7 @@ class BOLT(ToyV2):
                                                       proc=Processors.SECONDARY) #SetStabilizationCommand
 
     # Firmware
-    get_pending_update_flags = Firmware.get_pending_update_flags  # GetPendingUpdateFlagsCommand
+    get_pending_update_flags = partialmethod(Firmware.get_pending_update_flags, proc=Processors.PRIMARY)  # GetPendingUpdateFlagsCommand
 
     # IO - most LED/Matrix stuff is done on Secondary Processor, if issues check that
     assign_compressed_frame_player_frames_to_animation = partialmethod(
@@ -162,7 +162,7 @@ class BOLT(ToyV2):
     remove_set_compressed_frame_player_text_scrolling_notify = partialmethod(
         Toy._remove_listener,
         IO.set_compressed_frame_player_text_scrolling_notify)  # SetCompressedFramePlayerTextScrollingNotifyCommand
-    set_led = partialmethod(IO.set_led, proc=Processors.SECONDARY)  # SetLedCommand
+    set_led = partialmethod(IO.set_led, proc=Processors.PRIMARY)  # SetLedCommand
 
     # Testing
     release_led_requests = partialmethod(IO.release_led_requests, proc=Processors.PRIMARY)
@@ -176,14 +176,14 @@ class BOLT(ToyV2):
                                                    Power.did_sleep_notify)  # DidSleepNotifyCommand
     remove_did_sleep_notify_listener = partialmethod(Toy._remove_listener,
                                                       Power.did_sleep_notify)  # DidSleepNotifyCommand
-    enable_battery_voltage_state_change_notify = Power.enable_battery_voltage_state_change_notify  # EnableBatteryVoltageStateChangeNotifyCommand
-    enable_charger_state_changed_notify = Power.enable_charger_state_changed_notify  # EnableChargerStateChangedNotifyCommand
-    enter_deep_sleep = Power.enter_deep_sleep  # EnterDeepSleepCommand
-    get_battery_voltage = Power.get_battery_voltage  # GetBatteryVoltageCommand
-    get_battery_voltage_state = Power.get_battery_voltage_state  # GetBatteryVoltageStateCommand
-    get_charger_state = Power.get_charger_state  # GetChargerStateCommand
-    sleep = Power.sleep  # SleepCommand
-    wake = Power.wake  # WakeCommand
+    enable_battery_voltage_state_change_notify = partialmethod(Power.enable_battery_voltage_state_change_notify, proc=Processors.PRIMARY)  # EnableBatteryVoltageStateChangeNotifyCommand
+    enable_charger_state_changed_notify = partialmethod(Power.enable_charger_state_changed_notify, proc=Processors.PRIMARY)  # EnableChargerStateChangedNotifyCommand
+    enter_deep_sleep = partialmethod(Power.enter_deep_sleep, proc=Processors.PRIMARY)  # EnterDeepSleepCommand
+    get_battery_voltage = partialmethod(Power.get_battery_voltage, proc=Processors.PRIMARY)  # GetBatteryVoltageCommand
+    get_battery_voltage_state = partialmethod(Power.get_battery_voltage_state, proc=Processors.PRIMARY)  # GetBatteryVoltageStateCommand
+    get_charger_state = partialmethod(Power.get_charger_state, proc=Processors.PRIMARY)  # GetChargerStateCommand
+    sleep = partialmethod(Power.sleep, proc=Processors.PRIMARY)  # SleepCommand
+    wake = partialmethod(Power.wake, proc=Processors.PRIMARY)  # WakeCommand
     add_will_sleep_notify_listener = partialmethod(Toy._add_listener,
                                                    Power.will_sleep_notify)  # WillSleepNotifyCommand
     remove_will_sleep_notify_listener = partialmethod(Toy._remove_listener,
@@ -197,7 +197,7 @@ class BOLT(ToyV2):
     configure_collision_detection = partialmethod(Sensor.configure_collision_detection, proc=Processors.SECONDARY)  # ConfigureCollisionDetectionCommand
     enable_gyro_max_notify = partialmethod(Sensor.enable_gyro_max_notify, proc=Processors.SECONDARY)  # EnableGyroMaxNotifyCommand
     get_ambient_light_sensor_value = partialmethod(Sensor.get_ambient_light_sensor_value, proc=Processors.SECONDARY)
-    get_bot_to_bot_infrared_readings = Sensor.get_bot_to_bot_infrared_readings  # GetBotToBotInfraredReadingsCommand
+    get_bot_to_bot_infrared_readings = partialmethod(Sensor.get_bot_to_bot_infrared_readings, proc=Processors.SECONDARY)  # GetBotToBotInfraredReadingsCommand
     get_sensor_streaming_mask = partialmethod(Sensor.get_sensor_streaming_mask, proc=Processors.SECONDARY)  # GetSensorStreamingMaskCommand
     set_sensor_streaming_mask = partialmethod(Sensor.set_sensor_streaming_mask, proc=Processors.SECONDARY)  # SetSensorStreamingMaskCommand
     get_extended_sensor_streaming_mask = partialmethod(Sensor.get_extended_sensor_streaming_mask, proc=Processors.SECONDARY)  # GetExtendedSensorStreamingMaskCommand
@@ -205,7 +205,7 @@ class BOLT(ToyV2):
     add_gyro_max_notify_listener = partialmethod(Toy._add_listener, Sensor.gyro_max_notify)  # GyroMaxNotifyCommand
     remove_gyro_max_notify_listener = partialmethod(Toy._remove_listener,
                                                     Sensor.gyro_max_notify)  # GyroMaxNotifyCommand
-    listen_for_robot_to_robot_infrared_message = Sensor.listen_for_robot_to_robot_infrared_message  # ListenForRobotToRobotInfraredMessageCommand
+    listen_for_robot_to_robot_infrared_message = partialmethod(Sensor.listen_for_robot_to_robot_infrared_message, proc=Processors.SECONDARY)  # ListenForRobotToRobotInfraredMessageCommand
     magnetometer_calibrate_to_north = partialmethod(Sensor.magnetometer_calibrate_to_north, proc=Processors.SECONDARY)  # MagnetometerCalibrateToNorthCommand
     add_magnetometer_north_yaw_notify_listener = partialmethod(Toy._add_listener,
                                                                Sensor.magnetometer_north_yaw_notify)  # MagnetometerNorthYawNotifyCommand
@@ -216,34 +216,34 @@ class BOLT(ToyV2):
                                                                                  Sensor.robot_to_robot_infrared_message_received_notify)  ##RobotToRobotInfraredMessageReceivedNotifyCommand
     remove_robot_to_robot_infrared_message_received_notify_listener = partialmethod(Toy._remove_listener,
                                                                                     Sensor.robot_to_robot_infrared_message_received_notify)  # RobotToRobotInfraredMessageReceivedNotifyCommand
-    send_robot_to_robot_infrared_message = Sensor.send_robot_to_robot_infrared_message  # SendRobotToRobotInfraredMessageCommand
+    send_robot_to_robot_infrared_message = partialmethod(Sensor.send_robot_to_robot_infrared_message, proc=Processors.SECONDARY)  # SendRobotToRobotInfraredMessageCommand
     add_sensor_streaming_data_notify_listener = partialmethod(Toy._add_listener,
                                                               Sensor.sensor_streaming_data_notify)  # SensorStreamingDataNotifyCommand
     remove_sensor_streaming_data_notify_listener = partialmethod(Toy._remove_listener,
                                                                  Sensor.sensor_streaming_data_notify)  # SensorStreamingDataNotifyCommand
     set_locator_flags = partialmethod(Sensor.set_locator_flags, proc=Processors.SECONDARY)  # SetLocatorFlagsCommand
-    start_robot_to_robot_infrared_broadcasting = Sensor.start_robot_to_robot_infrared_broadcasting  # StartRobotToRobotInfraredBroadcastingCommand
-    start_robot_to_robot_infrared_evading = Sensor.start_robot_to_robot_infrared_evading  # StartRobotToRobotInfraredEvadingCommand
-    start_robot_to_robot_infrared_following = Sensor.start_robot_to_robot_infrared_following  # StartRobotToRobotInfraredFollowingCommand
-    stop_robot_to_robot_infrared_broadcasting = Sensor.stop_robot_to_robot_infrared_broadcasting  # StopRobotToRobotInfraredBroadcastingCommand
-    stop_robot_to_robot_infrared_evading = Sensor.stop_robot_to_robot_infrared_evading  # StopRobotToRobotInfraredEvadingCommand
-    stop_robot_to_robot_infrared_following = Sensor.stop_robot_to_robot_infrared_following  # StopRobotToRobotInfraredFollowingCommand
+    start_robot_to_robot_infrared_broadcasting = partialmethod(Sensor.start_robot_to_robot_infrared_broadcasting, proc=Processors.SECONDARY)  # StartRobotToRobotInfraredBroadcastingCommand
+    start_robot_to_robot_infrared_evading = partialmethod(Sensor.start_robot_to_robot_infrared_evading, proc=Processors.SECONDARY)  # StartRobotToRobotInfraredEvadingCommand
+    start_robot_to_robot_infrared_following = partialmethod(Sensor.start_robot_to_robot_infrared_following, proc=Processors.SECONDARY)  # StartRobotToRobotInfraredFollowingCommand
+    stop_robot_to_robot_infrared_broadcasting = partialmethod(Sensor.stop_robot_to_robot_infrared_broadcasting, proc=Processors.SECONDARY)  # StopRobotToRobotInfraredBroadcastingCommand
+    stop_robot_to_robot_infrared_evading = partialmethod(Sensor.stop_robot_to_robot_infrared_evading, proc=Processors.SECONDARY)  # StopRobotToRobotInfraredEvadingCommand
+    stop_robot_to_robot_infrared_following = partialmethod(Sensor.stop_robot_to_robot_infrared_following, proc=Processors.SECONDARY)  # StopRobotToRobotInfraredFollowingCommand
 
     # System Info
     erase_config_block = SystemInfo.erase_config_block  # EraseConfigBlockCommand
     get_board_revision = SystemInfo.get_board_revision  # GetBoardRevisionCommand
-    get_boot_reason = SystemInfo.get_boot_reason  # GetBootReasonCommand
+    get_boot_reason = partialmethod(SystemInfo.get_boot_reason, proc=Processors.PRIMARY)  # GetBootReasonCommand
     get_bootloader_version = SystemInfo.get_bootloader_version  # GetBootloaderVersionCommand
     get_secondary_mcu_bootloader_version = SystemInfo.get_secondary_mcu_bootloader_version
     get_config_block = SystemInfo.get_config_block  # GetConfigBlockCommand
-    get_last_error_info = SystemInfo.get_last_error_info  # GetLastErrorInfoCommand
-    get_mac_address = SystemInfo.get_mac_address  # GetMacAddressCommand
+    get_last_error_info = partialmethod(SystemInfo.get_last_error_info, proc=Processors.PRIMARY)  # GetLastErrorInfoCommand
+    get_mac_address = partialmethod(SystemInfo.get_mac_address, proc=Processors.PRIMARY)  # GetMacAddressCommand
     get_main_app_version = SystemInfo.get_main_app_version  # GetMainAppVersionCommand
     get_secondary_main_app_version = SystemInfo.get_secondary_main_app_version
     get_manufacturing_date = SystemInfo.get_manufacturing_date  # GetManufacturingDateCommand
     get_processor_name = SystemInfo.get_processor_name  # GetProcessorNameCommand
-    get_sku = SystemInfo.get_sku  # GetSkuCommand
-    get_stats_id = SystemInfo.get_stats_id  # GetStatsIdCommand
+    get_sku = partialmethod(SystemInfo.get_sku, proc=Processors.PRIMARY)  # GetSkuCommand
+    get_stats_id = partialmethod(SystemInfo.get_stats_id, proc=Processors.PRIMARY)  # GetStatsIdCommand
     get_swd_locking_status = SystemInfo.get_swd_locking_status  # GetSwdLockingStatusCommand
     set_config_block = SystemInfo.set_config_block  # SetConfigBlockCommand
     write_config_block = SystemInfo.write_config_block  # WriteConfigBlockCommand

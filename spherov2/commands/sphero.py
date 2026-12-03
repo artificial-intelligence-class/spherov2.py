@@ -111,8 +111,8 @@ class Sphero(Commands):
         toy._execute(Sphero._encode(toy, 48, proc, [speed, *to_bytes(heading, 2), roll_mode, reverse_flag]))
 
     @staticmethod
-    def boost(toy, s, s2, proc=None):  # unknown names
-        toy._execute(Sphero._encode(toy, 49, proc, [s, *to_bytes(s2, 2)]))
+    def boost(toy, enable_or_duration, heading, proc=None):
+        toy._execute(Sphero._encode(toy, 49, proc, [enable_or_duration, *to_bytes(heading, 2)]))
 
     @staticmethod
     def set_raw_motors(toy, left_mode: RawMotorModes, left_speed, right_mode: RawMotorModes, right_speed, proc=None):
@@ -152,4 +152,4 @@ class Sphero(Commands):
 
     @staticmethod
     def get_sku(toy, proc=None):
-        return reversed(toy._execute(Sphero._encode(toy, 58, proc)).data)
+        return bytes(reversed(toy._execute(Sphero._encode(toy, 58, proc)).data)).rstrip(b'\0').decode('ascii', 'replace')

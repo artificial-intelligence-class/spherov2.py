@@ -181,12 +181,15 @@ class Sensor(Commands):
         toy._execute(Sensor._encode(toy, 41, proc))
 
     @staticmethod
-    def send_robot_to_robot_infrared_message(toy, s, s2, s3, s4, s5, proc=None):  # Untested / Unknown param names
-        toy._execute(Sensor._encode(toy, 42, proc, [s, s2, s3, s4, s5]))
+    def send_robot_to_robot_infrared_message(toy, infrared_code, front_strength, left_strength, right_strength,
+                                             rear_strength, proc=None):
+        toy._execute(Sensor._encode(
+            toy, 42, proc, [infrared_code, front_strength, left_strength, right_strength, rear_strength]))
 
     @staticmethod
-    def listen_for_robot_to_robot_infrared_message(toy, s, j, proc=None):  # Untested / Unknown param names
-        toy._execute(Sensor._encode(toy, 43, proc, [s, j]))
+    def listen_for_robot_to_robot_infrared_message(toy, infrared_code, duration_ms, proc=None):
+        """Listens for ``infrared_code`` (0-7) for ``duration_ms`` milliseconds (``0xFFFFFFFF`` = forever)."""
+        toy._execute(Sensor._encode(toy, 43, proc, [infrared_code, *to_bytes(duration_ms, 4)]))
 
     robot_to_robot_infrared_message_received_notify = (24, 44, 0xff), lambda listener, p: listener(p.data[0])
 
@@ -264,9 +267,9 @@ class Sensor(Commands):
 
     @staticmethod
     def configure_sensitivity_based_collision_detection(
-            toy, method: SensitivityBasedCollisionDetectionMethods, level: SensitivityLevels, i,  # unknown name
+            toy, method: SensitivityBasedCollisionDetectionMethods, level: SensitivityLevels, dead_time_ms: int,
             proc=None):
-        toy._execute(Sensor._encode(toy, 71, proc, data=[method, level, *to_bytes(i, 2)]))
+        toy._execute(Sensor._encode(toy, 71, proc, data=[method, level, *to_bytes(dead_time_ms, 2)]))
 
     @staticmethod
     def enable_sensitivity_based_collision_detection_notify(toy, enable, proc=None):
